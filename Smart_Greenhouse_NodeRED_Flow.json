@@ -1,0 +1,854 @@
+[
+    {
+        "id": "a20d44981e110a47",
+        "type": "tab",
+        "label": "🌱 Nhà Kính v9.5 – Final Fixed",
+        "disabled": false,
+        "info": "Smart Greenhouse v9.5 – No DB, TTS Voice, Strict Safety Modal, Fixed Schedule Bugs"
+    },
+    {
+        "id": "tls_hive_nhakinh",
+        "type": "tls-config",
+        "name": "HiveMQ TLS",
+        "cert": "",
+        "key": "",
+        "ca": "",
+        "certname": "",
+        "keyname": "",
+        "caname": "",
+        "servername": "6c938488d68f432cb767b5bcddd90145.s1.eu.hivemq.cloud",
+        "verifyservercert": false,
+        "alpnprotocol": ""
+    },
+    {
+        "id": "broker_hive_nhakinh",
+        "type": "mqtt-broker",
+        "name": "HiveMQ – Nhà Kính v7",
+        "broker": "6c938488d68f432cb767b5bcddd90145.s1.eu.hivemq.cloud",
+        "port": "8883",
+        "tls": "tls_hive_nhakinh",
+        "clientid": "nodered_greenhouse_v7",
+        "autoConnect": true,
+        "usetls": true,
+        "protocolVersion": "4",
+        "keepalive": "60",
+        "cleansession": true,
+        "autoUnsubscribe": true,
+        "birthTopic": "",
+        "birthQos": "0",
+        "birthRetain": "false",
+        "birthPayload": "",
+        "birthMsg": {},
+        "closeTopic": "",
+        "closeQos": "0",
+        "closeRetain": "false",
+        "closePayload": "",
+        "closeMsg": {},
+        "willTopic": "",
+        "willQos": "0",
+        "willRetain": "false",
+        "willPayload": "",
+        "willMsg": {},
+        "userProps": "",
+        "sessionExpiry": ""
+    },
+    {
+        "id": "4d52d37a1f1bc35e",
+        "type": "ui_base",
+        "theme": {
+            "name": "theme-light",
+            "lightTheme": {
+                "default": "#0094CE",
+                "baseColor": "#0094CE",
+                "baseFont": "-apple-system,BlinkMacSystemFont,Segoe UI,Roboto,Oxygen-Sans,Ubuntu,Cantarell,Helvetica Neue,sans-serif",
+                "edited": true,
+                "reset": false
+            },
+            "darkTheme": {
+                "default": "#097479",
+                "baseColor": "#097479",
+                "baseFont": "-apple-system,BlinkMacSystemFont,Segoe UI,Roboto,Oxygen-Sans,Ubuntu,Cantarell,Helvetica Neue,sans-serif",
+                "edited": false
+            },
+            "customTheme": {
+                "name": "Untitled Theme 1",
+                "default": "#4B7930",
+                "baseColor": "#4B7930",
+                "baseFont": "-apple-system,BlinkMacSystemFont,Segoe UI,Roboto,Oxygen-Sans,Ubuntu,Cantarell,Helvetica Neue,sans-serif"
+            },
+            "themeState": {
+                "base-color": {
+                    "default": "#0094CE",
+                    "value": "#0094CE",
+                    "edited": false
+                },
+                "page-titlebar-backgroundColor": {
+                    "value": "#0094CE",
+                    "edited": false
+                },
+                "page-backgroundColor": {
+                    "value": "#fafafa",
+                    "edited": false
+                },
+                "page-sidebar-backgroundColor": {
+                    "value": "#ffffff",
+                    "edited": false
+                },
+                "group-textColor": {
+                    "value": "#1bbfff",
+                    "edited": false
+                },
+                "group-borderColor": {
+                    "value": "#ffffff",
+                    "edited": false
+                },
+                "group-backgroundColor": {
+                    "value": "#ffffff",
+                    "edited": false
+                },
+                "widget-textColor": {
+                    "value": "#111111",
+                    "edited": false
+                },
+                "widget-backgroundColor": {
+                    "value": "#0094ce",
+                    "edited": false
+                },
+                "widget-borderColor": {
+                    "value": "#ffffff",
+                    "edited": false
+                },
+                "base-font": {
+                    "value": "-apple-system,BlinkMacSystemFont,Segoe UI,Roboto,Oxygen-Sans,Ubuntu,Cantarell,Helvetica Neue,sans-serif"
+                }
+            },
+            "angularTheme": {
+                "primary": "indigo",
+                "accents": "blue",
+                "warn": "red",
+                "background": "grey",
+                "palette": "light"
+            }
+        },
+        "site": {
+            "name": "Node-RED Dashboard",
+            "hideToolbar": "false",
+            "allowSwipe": "false",
+            "lockMenu": "false",
+            "allowTempTheme": "true",
+            "dateFormat": "DD/MM/YYYY",
+            "sizes": {
+                "sx": 48,
+                "sy": 48,
+                "gx": 6,
+                "gy": 6,
+                "cx": 6,
+                "cy": 6,
+                "px": 0,
+                "py": 0
+            }
+        }
+    },
+    {
+        "id": "grp_nhakinh_v7",
+        "type": "ui_group",
+        "name": "Nhà Kính v7",
+        "tab": "",
+        "order": 1,
+        "disp": false,
+        "width": "25",
+        "collapse": false,
+        "className": ""
+    },
+    {
+        "id": "56ce6cf6e7aa6ec4",
+        "type": "ui_group",
+        "name": "Nhà Kính v8",
+        "tab": "",
+        "order": 1,
+        "disp": false,
+        "width": "25",
+        "collapse": false,
+        "className": ""
+    },
+    {
+        "id": "7e09280ed6186970",
+        "type": "ui_group",
+        "name": "Nhà Kính v8",
+        "tab": "",
+        "order": 1,
+        "disp": false,
+        "width": "25",
+        "collapse": false,
+        "className": ""
+    },
+    {
+        "id": "92e82f615e211c2d",
+        "type": "ui_group",
+        "name": "Biểu Đồ Cảm Biến",
+        "tab": "",
+        "order": 1,
+        "disp": false,
+        "width": "25",
+        "collapse": false,
+        "className": ""
+    },
+    {
+        "id": "53527dee3941ee3c",
+        "type": "ui_group",
+        "name": "Nhật Ký Hệ Thống",
+        "tab": "",
+        "order": 1,
+        "disp": false,
+        "width": "25",
+        "collapse": false,
+        "className": ""
+    },
+    {
+        "id": "04eccfa5e33c1926",
+        "type": "ui_group",
+        "name": "Mô Phỏng 2D",
+        "tab": "",
+        "order": 1,
+        "disp": false,
+        "width": "25",
+        "collapse": false,
+        "className": ""
+    },
+    {
+        "id": "d35817e9849672dc",
+        "type": "ui_group",
+        "name": "Lịch Trình",
+        "tab": "",
+        "order": 1,
+        "disp": false,
+        "width": "25",
+        "collapse": false,
+        "className": ""
+    },
+    {
+        "id": "762640bb753e7d5c",
+        "type": "telegram bot",
+        "botname": "IoTApp",
+        "usernames": "@kecapmattrang2424",
+        "chatids": "7292284592",
+        "baseapiurl": "",
+        "testenvironment": false,
+        "updatemode": "polling",
+        "pollinterval": "300000",
+        "usesocks": false,
+        "sockshost": "",
+        "socksport": "6667",
+        "socksusername": "",
+        "sockspassword": "",
+        "bothost": "",
+        "botpath": "",
+        "localbothost": "",
+        "localbotport": "",
+        "publicbotport": "",
+        "privatekey": "",
+        "certificate": "",
+        "useselfsignedcertificate": false,
+        "sslterminated": false,
+        "verboselogging": false
+    },
+    {
+        "id": "6f63477a6271da25",
+        "type": "ui_group",
+        "name": "Dashboard",
+        "tab": "7f4f65b44809cc87",
+        "order": 1,
+        "disp": false,
+        "width": "25",
+        "collapse": false,
+        "className": ""
+    },
+    {
+        "id": "c41dbf695a5fff69",
+        "type": "ui_group",
+        "name": "Biểu Đồ",
+        "tab": "66b8e46653fa73fa",
+        "order": 1,
+        "disp": false,
+        "width": "25",
+        "collapse": false,
+        "className": ""
+    },
+    {
+        "id": "96aab6234c3330cf",
+        "type": "ui_group",
+        "name": "Nhật Ký",
+        "tab": "8da254118bc439e4",
+        "order": 1,
+        "disp": false,
+        "width": "25",
+        "collapse": false,
+        "className": ""
+    },
+    {
+        "id": "d09cb482a5edd222",
+        "type": "ui_group",
+        "name": "Mô Phỏng 2D",
+        "tab": "9d2f6a8f94644994",
+        "order": 1,
+        "disp": false,
+        "width": "25",
+        "collapse": false,
+        "className": ""
+    },
+    {
+        "id": "7f4f65b44809cc87",
+        "type": "ui_tab",
+        "name": "🏡 Dashboard",
+        "icon": "eco",
+        "order": 1,
+        "disabled": false,
+        "hidden": false
+    },
+    {
+        "id": "66b8e46653fa73fa",
+        "type": "ui_tab",
+        "name": "📈 Biểu Đồ",
+        "icon": "bar_chart",
+        "order": 2,
+        "disabled": false,
+        "hidden": false
+    },
+    {
+        "id": "8da254118bc439e4",
+        "type": "ui_tab",
+        "name": "📋 Nhật Ký",
+        "icon": "list",
+        "order": 3,
+        "disabled": false,
+        "hidden": false
+    },
+    {
+        "id": "9d2f6a8f94644994",
+        "type": "ui_tab",
+        "name": "🌿 Mô Phỏng 2D",
+        "icon": "nature",
+        "order": 4,
+        "disabled": false,
+        "hidden": false
+    },
+    {
+        "id": "10d9d473b61d234e",
+        "type": "ui_template",
+        "z": "a20d44981e110a47",
+        "group": "6f63477a6271da25",
+        "name": "🖥️ Dashboard + Lịch Trình v9.5",
+        "order": 1,
+        "width": "25",
+        "height": "25",
+        "format": "<style>\n  /* ── RESET & BASE ── */\n  *,\n  *::before,\n  *::after {\n    box-sizing: border-box;\n    margin: 0;\n    padding: 0;\n  }\n\n  html,\n  body,\n  .nr-dashboard,\n  .nr-dashboard-main,\n  .nr-dashboard-scroll,\n  md-content,\n  .md-default-theme,\n  .nr-page {\n    width: 100% !important;\n    height: 100% !important;\n    overflow: hidden !important;\n    max-width: none !important;\n    padding: 0 !important;\n    margin: 0 !important;\n  }\n\n  body {\n    font-family: 'Segoe UI', system-ui, sans-serif;\n    color: #212121;\n  }\n\n  /* ── MAIN APP CONTAINER ── */\n  .app {\n    position: fixed;\n    top: 64px;\n    left: 0;\n    right: 0;\n    bottom: 0;\n    width: 100vw;\n    height: calc(100vh - 64px);\n    z-index: 40;\n    background: linear-gradient(135deg, #f0f9f4 0%, #e8f5e9 40%, #f0f4ff 100%);\n    display: flex;\n    flex-direction: column;\n    overflow: hidden;\n  }\n\n  @media (max-width: 599px) {\n    .app {\n      top: 56px;\n      height: calc(100vh - 56px);\n    }\n  }\n\n  /* ── TOPBAR ── */\n  .topbar {\n    display: flex;\n    align-items: center;\n    justify-content: space-between;\n    background: #ffffff;\n    box-shadow: 0 2px 10px rgba(0, 0, 0, 0.08);\n    padding: 12px 16px;\n    flex-shrink: 0;\n    gap: 8px;\n    flex-wrap: wrap;\n    z-index: 100;\n  }\n\n  .topbar-title {\n    font-size: 15px;\n    font-weight: 800;\n    color: #1b5e20;\n    letter-spacing: 0.5px;\n    white-space: nowrap;\n  }\n\n  .nav-menu {\n    display: flex;\n    gap: 6px;\n    flex-wrap: wrap;\n  }\n\n  .nav-btn {\n    padding: 6px 14px;\n    border-radius: 20px;\n    border: 1.5px solid #e0e0e0;\n    background: #f5f5f5;\n    color: #616161;\n    cursor: pointer;\n    font-size: 12px;\n    font-weight: 600;\n    transition: all 0.1s ease;\n    white-space: nowrap;\n  }\n\n  .nav-btn:hover {\n    background: #e8f5e9;\n    border-color: #a5d6a7;\n    color: #2e7d32;\n  }\n\n  .nav-btn.active {\n    background: #2e7d32;\n    border-color: #2e7d32;\n    color: #fff;\n    box-shadow: 0 3px 8px rgba(46, 125, 50, 0.25);\n  }\n\n  .mqtt-badge {\n    padding: 4px 10px;\n    border-radius: 20px;\n    border: 1.5px solid;\n    font-size: 10px;\n    font-weight: 700;\n    white-space: nowrap;\n  }\n\n  .mqtt-badge.ok {\n    color: #2e7d32;\n    border-color: #a5d6a7;\n    background: #e8f5e9;\n  }\n\n  .mqtt-badge.err {\n    color: #c62828;\n    border-color: #ef9a9a;\n    background: #ffebee;\n  }\n\n  .curr-time {\n    font-size: 13px;\n    color: #2e7d32;\n    font-weight: 700;\n  }\n\n  /* ── PAGE & SCROLLING ── */\n  .page {\n    display: none;\n    flex: 1;\n    overflow-y: auto;\n    overflow-x: hidden;\n    padding: 16px;\n    flex-direction: column;\n    gap: 14px;\n  }\n\n  .page.active {\n    display: flex;\n  }\n\n  .page>* {\n    flex-shrink: 0;\n  }\n\n  .page::-webkit-scrollbar {\n    width: 6px;\n  }\n\n  .page::-webkit-scrollbar-thumb {\n    background: #c8e6c9;\n    border-radius: 10px;\n  }\n\n  /* ── SECTION HEADERS ── */\n  .sec {\n    font-size: 12px;\n    font-weight: 700;\n    color: #2e7d32;\n    border-bottom: 2px solid #e8f5e9;\n    padding-bottom: 4px;\n    text-transform: uppercase;\n    letter-spacing: 0.5px;\n    margin-top: 6px;\n  }\n\n  /* ── GRID & CARDS ── */\n  .grid {\n    display: grid;\n    grid-template-columns: repeat(auto-fill, minmax(150px, 1fr));\n    gap: 10px;\n  }\n\n  .card {\n    background: #fff;\n    border: 1.5px solid #e8f5e9;\n    border-radius: 12px;\n    padding: 12px;\n    display: flex;\n    flex-direction: column;\n    gap: 4px;\n    box-shadow: 0 2px 6px rgba(0, 0, 0, 0.04);\n    transition: transform 0.1s;\n  }\n\n  .card.danger {\n    border-color: #ef5350 !important;\n    background: #ffebee !important;\n    box-shadow: 0 0 12px rgba(239, 83, 80, 0.2);\n  }\n\n  .card-lbl {\n    font-size: 10px;\n    color: #757575;\n    text-transform: uppercase;\n    letter-spacing: 0.3px;\n    font-weight: 600;\n  }\n\n  .card-val {\n    font-size: 19px;\n    font-weight: 800;\n    color: #212121;\n    line-height: 1.1;\n  }\n\n  .card-unit {\n    font-size: 12px;\n    color: #9e9e9e;\n    font-weight: normal;\n    margin-left: 2px;\n  }\n\n  .card-err {\n    font-size: 10px;\n    color: #c62828;\n    font-weight: 700;\n    margin-top: 2px;\n    min-height: 12px;\n  }\n\n  /* ── MODE BUTTONS ── */\n  .mode-row {\n    display: flex;\n    gap: 10px;\n  }\n\n  .mode-btn {\n    flex: 1;\n    padding: 12px;\n    border-radius: 10px;\n    border: 2px solid #e0e0e0;\n    background: #f5f5f5;\n    color: #757575;\n    cursor: pointer;\n    font-size: 13px;\n    font-weight: 700;\n    text-align: center;\n    transition: all 0.1s ease;\n  }\n\n  .mode-btn.active {\n    background: #2e7d32;\n    border-color: #2e7d32;\n    color: #fff;\n    box-shadow: 0 4px 12px rgba(46, 125, 50, 0.25);\n  }\n\n  .mode-btn.fallback {\n    background: #e65100 !important;\n    border-color: #bf360c !important;\n    color: #fff !important;\n  }\n\n  .mode-note {\n    font-size: 11px;\n    color: #757575;\n    padding: 8px 12px;\n    background: #f5f5f5;\n    border-radius: 8px;\n    border-left: 4px solid #4caf50;\n  }\n\n  /* ── RELAYS & DEVICES ── */\n  .rgrid {\n    display: grid;\n    grid-template-columns: repeat(auto-fill, minmax(140px, 1fr));\n    gap: 10px;\n  }\n\n  .rbtn {\n    background: #fff;\n    border: 2px solid #e0e0e0;\n    border-radius: 12px;\n    padding: 12px 8px;\n    text-align: center;\n    cursor: pointer;\n    user-select: none;\n    transition: all 0.1s;\n    display: flex;\n    flex-direction: column;\n    gap: 6px;\n    align-items: center;\n    box-shadow: 0 2px 6px rgba(0, 0, 0, 0.04);\n  }\n\n  .rbtn:active:not(.disabled) {\n    transform: scale(0.96);\n  }\n\n  .rbtn.on {\n    background: #e8f5e9;\n    border-color: #4caf50;\n    box-shadow: 0 4px 12px rgba(76, 175, 80, 0.2);\n  }\n\n  .rbtn.disabled {\n    opacity: 0.6;\n    cursor: not-allowed;\n    pointer-events: none;\n    background: #f9f9f9;\n  }\n\n  .rbtn-icon {\n    font-size: 24px;\n    line-height: 1;\n  }\n\n  .rbtn-name {\n    font-size: 12px;\n    color: #424242;\n    font-weight: 700;\n  }\n\n  .rbtn-state {\n    font-size: 12px;\n    font-weight: 700;\n    color: #bdbdbd;\n  }\n\n  .rbtn.on .rbtn-state {\n    color: #2e7d32;\n  }\n\n  /* ── LED CARD ── */\n  .led-card {\n    background: #fff;\n    border: 2px solid #e0e0e0;\n    border-radius: 12px;\n    padding: 12px 8px;\n    display: flex;\n    flex-direction: column;\n    gap: 8px;\n    align-items: center;\n    box-shadow: 0 2px 6px rgba(0, 0, 0, 0.04);\n    grid-column: span 1;\n  }\n\n  .led-card.on {\n    background: #fffde7;\n    border-color: #ffc107;\n  }\n\n  .led-card.disabled {\n    opacity: 0.6;\n    pointer-events: none;\n    background: #f9f9f9;\n  }\n\n  .led-steps {\n    display: flex;\n    gap: 4px;\n    flex-wrap: wrap;\n    justify-content: center;\n  }\n\n  .step-btn {\n    padding: 6px 8px;\n    border-radius: 6px;\n    border: 1.5px solid #e0e0e0;\n    background: #f5f5f5;\n    color: #616161;\n    cursor: pointer;\n    font-size: 11px;\n    font-weight: 700;\n    transition: all 0.1s;\n    min-width: 36px;\n    text-align: center;\n  }\n\n  .step-btn.active {\n    background: #ffc107;\n    border-color: #f9a825;\n    color: #212121;\n    box-shadow: 0 2px 6px rgba(255, 193, 7, 0.3);\n  }\n\n  .led-info {\n    font-size: 12px;\n    color: #757575;\n    font-weight: 600;\n    margin-top: 2px;\n  }\n\n  /* ── SERVOS ── */\n  .servo-row {\n    display: grid;\n    grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));\n    gap: 10px;\n  }\n\n  .servo-card {\n    background: #fff;\n    border: 1.5px solid #e3f2fd;\n    border-radius: 12px;\n    padding: 12px;\n    box-shadow: 0 2px 6px rgba(0, 0, 0, 0.04);\n  }\n\n  .servo-label {\n    font-size: 12px;\n    font-weight: 700;\n    color: #1565c0;\n    margin-bottom: 6px;\n  }\n\n  .servo-slider {\n    width: 100%;\n    accent-color: #1976d2;\n    cursor: pointer;\n    margin: 6px 0;\n  }\n\n  .servo-pct {\n    font-size: 13px;\n    color: #1976d2;\n    font-weight: 800;\n    text-align: center;\n    margin-top: 4px;\n  }\n\n  /* ── RUNTIME GRID ── */\n  .runtime-grid {\n    display: grid;\n    grid-template-columns: repeat(auto-fill, minmax(140px, 1fr));\n    gap: 10px;\n  }\n\n  .rt-card {\n    background: #fff;\n    border: 1.5px solid #e3f2fd;\n    border-radius: 10px;\n    padding: 10px;\n    box-shadow: 0 2px 5px rgba(0, 0, 0, 0.04);\n  }\n\n  .rt-card.cd {\n    border-color: #ffe0b2;\n  }\n\n  .rt-name {\n    font-size: 11px;\n    font-weight: 700;\n    color: #1565c0;\n    margin-bottom: 6px;\n  }\n\n  .rt-card.cd .rt-name {\n    color: #e65100;\n  }\n\n  .rt-bar-bg {\n    background: #e3f2fd;\n    border-radius: 6px;\n    height: 6px;\n    margin-bottom: 4px;\n    overflow: hidden;\n  }\n\n  .rt-bar {\n    height: 100%;\n    border-radius: 6px;\n    background: #42a5f5;\n    transition: width 0.1s ease;\n  }\n\n  .rt-card.cd .rt-bar {\n    background: #ff9800;\n  }\n\n  .rt-info {\n    font-size: 11px;\n    color: #616161;\n    font-weight: 500;\n  }\n\n  /* ── SCHEDULE PAGE ── */\n  .sched-wrap {\n    display: flex;\n    flex-direction: column;\n    gap: 12px;\n    height: 100%;\n  }\n\n  .sched-topbar {\n    display: flex;\n    justify-content: space-between;\n    align-items: center;\n    background: #fff;\n    padding: 12px;\n    border-radius: 12px;\n    border: 1.5px solid #e8f5e9;\n  }\n\n  .sched-hint {\n    font-size: 11px;\n    color: #757575;\n    margin-top: 4px;\n  }\n\n  .add-btn {\n    padding: 8px 16px;\n    border-radius: 20px;\n    background: #2e7d32;\n    color: #fff;\n    border: none;\n    cursor: pointer;\n    font-size: 13px;\n    font-weight: 700;\n    box-shadow: 0 3px 8px rgba(46, 125, 50, 0.25);\n    transition: background 0.1s;\n  }\n\n  .add-btn:hover {\n    background: #1b5e20;\n  }\n\n  #sched-list {\n    display: flex;\n    flex-direction: column;\n    gap: 10px;\n  }\n\n  .sched-item {\n    background: #fff;\n    border: 1.5px solid #e8f5e9;\n    border-radius: 12px;\n    padding: 14px;\n    display: flex;\n    align-items: center;\n    justify-content: space-between;\n    gap: 10px;\n    flex-wrap: wrap;\n    box-shadow: 0 2px 6px rgba(0, 0, 0, 0.03);\n    transition: opacity 0.1s;\n  }\n\n  .sched-item.disabled-item {\n    opacity: 0.5;\n    background: #f9f9f9;\n    border-color: #eeeeee;\n  }\n\n  .sched-info {\n    flex: 1;\n    min-width: 200px;\n  }\n\n  .sched-name {\n    font-size: 14px;\n    font-weight: 800;\n    color: #1b5e20;\n  }\n\n  .sched-sub {\n    font-size: 12px;\n    color: #616161;\n    margin-top: 4px;\n  }\n\n  .sched-acts {\n    display: flex;\n    gap: 6px;\n    align-items: center;\n  }\n\n  .sched-acts button {\n    padding: 6px 10px;\n    border-radius: 8px;\n    cursor: pointer;\n    font-size: 12px;\n    font-weight: 700;\n    border: 1.5px solid;\n    transition: transform 0.1s;\n  }\n\n  .sched-acts button:active {\n    transform: scale(0.95);\n  }\n\n  /* ── MODALS (Duy nhất hiển thị cảnh báo tại đây) ── */\n  .modal-ov {\n    position: fixed;\n    inset: 0;\n    background: rgba(0, 0, 0, 0.5);\n    z-index: 200;\n    display: none;\n    align-items: center;\n    justify-content: center;\n    padding: 16px;\n    backdrop-filter: blur(3px);\n  }\n\n  .modal-box {\n    background: #fff;\n    border-radius: 16px;\n    padding: 20px;\n    width: 100%;\n    max-width: 420px;\n    box-shadow: 0 10px 40px rgba(0, 0, 0, 0.2);\n    max-height: 90vh;\n    overflow-y: auto;\n  }\n\n  /* Modal Cảnh Báo An Toàn / Xung Đột */\n  .conflict-box {\n    background: #fff;\n    border: 3px solid #ff5722;\n    border-radius: 16px;\n    padding: 20px;\n    width: 100%;\n    max-width: 420px;\n    box-shadow: 0 10px 40px rgba(255, 87, 34, 0.3);\n  }\n\n  .conflict-icon {\n    font-size: 40px;\n    text-align: center;\n    margin-bottom: 10px;\n  }\n\n  .conflict-title {\n    font-size: 18px;\n    font-weight: 900;\n    color: #d84315;\n    text-align: center;\n    margin-bottom: 16px;\n    text-transform: uppercase;\n  }\n\n  .conflict-msg {\n    font-size: 14px;\n    color: #424242;\n    line-height: 1.5;\n    background: #fbe9e7;\n    padding: 12px;\n    border-radius: 8px;\n    border-left: 4px solid #ff5722;\n    margin-bottom: 20px;\n    font-weight: 600;\n  }\n\n  .modal-title {\n    font-size: 16px;\n    font-weight: 800;\n    color: #1b5e20;\n    margin-bottom: 16px;\n    border-bottom: 2px solid #e8f5e9;\n    padding-bottom: 8px;\n  }\n\n  .fm-row {\n    margin-bottom: 12px;\n  }\n\n  .fm-lbl {\n    font-size: 12px;\n    font-weight: 700;\n    color: #424242;\n    display: block;\n    margin-bottom: 6px;\n  }\n\n  .fm-inp {\n    width: 100%;\n    padding: 10px 12px;\n    border: 1.5px solid #cfd8dc;\n    border-radius: 8px;\n    font-size: 14px;\n    color: #212121;\n    outline: none;\n    transition: border-color 0.1s;\n  }\n\n  .fm-inp:focus {\n    border-color: #2e7d32;\n  }\n\n  .day-btn {\n    padding: 6px 10px;\n    border-radius: 8px;\n    border: 1.5px solid #cfd8dc;\n    background: #f5f5f5;\n    cursor: pointer;\n    font-size: 13px;\n    font-weight: 600;\n    transition: all 0.1s;\n    color: #616161;\n  }\n\n  .day-btn.active {\n    background: #2e7d32;\n    color: #fff;\n    border-color: #2e7d32;\n  }\n\n  .modal-footer {\n    display: flex;\n    gap: 10px;\n    margin-top: 20px;\n  }\n\n  .modal-footer button {\n    flex: 1;\n    padding: 12px;\n    border-radius: 8px;\n    cursor: pointer;\n    font-size: 14px;\n    font-weight: 700;\n    transition: all 0.1s;\n  }\n\n  .btn-cancel {\n    border: 1.5px solid #cfd8dc;\n    background: #f5f5f5;\n    color: #616161;\n  }\n\n  .btn-cancel:hover {\n    background: #e0e0e0;\n  }\n\n  .btn-save {\n    border: none;\n    background: #2e7d32;\n    color: #fff;\n    box-shadow: 0 4px 10px rgba(46, 125, 50, 0.3);\n  }\n\n  .btn-save:hover {\n    background: #1b5e20;\n  }\n\n  .btn-force {\n    border: none;\n    background: #ff5722;\n    color: #fff;\n    box-shadow: 0 4px 10px rgba(255, 87, 34, 0.3);\n  }\n\n  .btn-force:hover { background: #e64a19; }\n</style>\n\n<div class=\"app\">\n  <div class=\"topbar\">\n    <div class=\"topbar-title\">🏡 NHÀ KÍNH v9.5</div>\n    <div class=\"nav-menu\">\n      <button class=\"nav-btn active\" id=\"nav-dash\" onclick=\"APP.go('dash')\">📊 Dashboard</button>\n      <button class=\"nav-btn\" id=\"nav-sched\" onclick=\"APP.go('sched')\">⏰ Lịch Trình</button>\n    </div>\n    <div style=\"display:flex;align-items:center;gap:8px;\">\n      <span class=\"curr-time\" id=\"curr-time\">--:--:--</span>\n      <div class=\"mqtt-badge err\" id=\"mqtt-badge\">● MẤT KẾT NỐI</div>\n    </div>\n  </div>\n\n  <div class=\"page active\" id=\"page-dash\">\n\n    <div class=\"sec\">🔄 Chế Độ</div>\n    <div class=\"mode-row\">\n      <div class=\"mode-btn\" id=\"mode-1\" onclick=\"APP.setMode('1')\">🤖 TỰ ĐỘNG</div>\n      <div class=\"mode-btn\" id=\"mode-0\" onclick=\"APP.setMode('0')\">🖐️ THỦ CÔNG</div>\n    </div>\n    <div class=\"mode-note\" id=\"mode-note\">Ưu tiên: Thủ công > Khẩn cấp > Thời tiết > Môi trường > Đất > Lịch</div>\n\n    <div class=\"sec\">🌡️ Môi Trường</div>\n    <div class=\"grid\">\n      <div class=\"card\" id=\"cd-temp_in\">\n        <div class=\"card-lbl\">🌡️ Nhiệt độ Trong</div>\n        <div class=\"card-val\"><span id=\"v-temp_in\">--</span><span class=\"card-unit\"> °C</span></div>\n        <div class=\"card-err\" id=\"er-temp_in\"></div>\n      </div>\n      <div class=\"card\" id=\"cd-humid_in\">\n        <div class=\"card-lbl\">💧 Độ ẩm Trong</div>\n        <div class=\"card-val\"><span id=\"v-humid_in\">--</span><span class=\"card-unit\"> %</span></div>\n        <div class=\"card-err\" id=\"er-humid_in\"></div>\n      </div>\n      <div class=\"card\" id=\"cd-temp_out\">\n        <div class=\"card-lbl\">🌡️ Nhiệt độ Ngoài</div>\n        <div class=\"card-val\"><span id=\"v-temp_out\">--</span><span class=\"card-unit\"> °C</span></div>\n        <div class=\"card-err\" id=\"er-temp_out\"></div>\n      </div>\n      <div class=\"card\" id=\"cd-humid_out\">\n        <div class=\"card-lbl\">💧 Độ ẩm Ngoài</div>\n        <div class=\"card-val\"><span id=\"v-humid_out\">--</span><span class=\"card-unit\"> %</span></div>\n        <div class=\"card-err\" id=\"er-humid_out\"></div>\n      </div>\n      <div class=\"card\" id=\"cd-light_in\">\n        <div class=\"card-lbl\">☀️ Á.sáng Trong</div>\n        <div class=\"card-val\"><span id=\"v-light_in\">--</span><span class=\"card-unit\"> lux</span></div>\n        <div class=\"card-err\" id=\"er-light_in\"></div>\n      </div>\n      <div class=\"card\" id=\"cd-light_out\">\n        <div class=\"card-lbl\">☀️ Á.sáng Ngoài</div>\n        <div class=\"card-val\"><span id=\"v-light_out\">--</span><span class=\"card-unit\"> lux</span></div>\n        <div class=\"card-err\" id=\"er-light_out\"></div>\n      </div>\n      <div class=\"card\" id=\"cd-soil\">\n        <div class=\"card-lbl\">🌱 Độ ẩm Đất</div>\n        <div class=\"card-val\"><span id=\"v-soil\">--</span><span class=\"card-unit\"> %</span></div>\n        <div class=\"card-err\" id=\"er-soil\"></div>\n      </div>\n      <div class=\"card\" id=\"cd-water\">\n        <div class=\"card-lbl\">🌊 Mực nước bể</div>\n        <div class=\"card-val\"><span id=\"v-water\">--</span><span class=\"card-unit\"> %</span></div>\n        <div class=\"card-err\" id=\"er-water\"></div>\n      </div>\n      <div class=\"card\" id=\"cd-ph\">\n        <div class=\"card-lbl\">🧪 pH</div>\n        <div class=\"card-val\"><span id=\"v-ph\">--</span></div>\n        <div class=\"card-err\" id=\"er-ph\"></div>\n      </div>\n      <div class=\"card\" id=\"cd-co2\">\n        <div class=\"card-lbl\">💨 CO₂</div>\n        <div class=\"card-val\"><span id=\"v-co2\">--</span><span class=\"card-unit\"> ppm</span></div>\n        <div class=\"card-err\" id=\"er-co2\"></div>\n      </div>\n      <div class=\"card\" id=\"cd-wind\">\n        <div class=\"card-lbl\">🌬️ Tốc độ gió</div>\n        <div class=\"card-val\"><span id=\"v-wind\">--</span><span class=\"card-unit\"> m/s</span></div>\n        <div class=\"card-err\" id=\"er-wind\"></div>\n      </div>\n    </div>\n\n    <div class=\"sec\">🛡️ Cảnh Báo</div>\n    <div class=\"grid\">\n      <div class=\"card\" id=\"c-flame\">\n        <div class=\"card-lbl\">🔥 Cháy / Lửa</div>\n        <div class=\"card-val\" id=\"v-flame\" style=\"font-size:14px;\">An toàn</div>\n      </div>\n      <div class=\"card\" id=\"c-pir\">\n        <div class=\"card-lbl\">🚶 Đột nhập PIR</div>\n        <div class=\"card-val\" id=\"v-pir\" style=\"font-size:14px;\">Không</div>\n      </div>\n      <div class=\"card\" id=\"c-rain\">\n        <div class=\"card-lbl\">🌧️ Thời tiết</div>\n        <div class=\"card-val\" id=\"v-rain\" style=\"font-size:14px;\">Trời tạnh</div>\n      </div>\n    </div>\n\n    <div class=\"sec\">⚙️ Thiết Bị&nbsp;<span id=\"auto-hint\" style=\"color:#e65100;font-size:11px;font-weight:600;\"></span>\n    </div>\n    <div class=\"rgrid\">\n      <div class=\"rbtn\" id=\"r-1\" onclick=\"APP.toggleRelay(1)\">\n        <div class=\"rbtn-icon\">🌀</div>\n        <div class=\"rbtn-name\">Quạt làm mát</div>\n        <div class=\"rbtn-state\" id=\"rs-1\">○ TẮT</div>\n      </div>\n      <div class=\"rbtn\" id=\"r-2\" onclick=\"APP.toggleRelay(2)\">\n        <div class=\"rbtn-icon\">🔥</div>\n        <div class=\"rbtn-name\">Sưởi điện</div>\n        <div class=\"rbtn-state\" id=\"rs-2\">○ TẮT</div>\n      </div>\n      <div class=\"rbtn\" id=\"r-3\" onclick=\"APP.toggleRelay(3)\">\n        <div class=\"rbtn-icon\">💧</div>\n        <div class=\"rbtn-name\">Bơm nước</div>\n        <div class=\"rbtn-state\" id=\"rs-3\">○ TẮT</div>\n      </div>\n      <div class=\"rbtn\" id=\"r-4\" onclick=\"APP.toggleRelay(4)\">\n        <div class=\"rbtn-icon\">🧪</div>\n        <div class=\"rbtn-name\">Bơm phân bón</div>\n        <div class=\"rbtn-state\" id=\"rs-4\">○ TẮT</div>\n      </div>\n      <div class=\"rbtn\" id=\"r-5\" onclick=\"APP.toggleRelay(5)\">\n        <div class=\"rbtn-icon\">🌫️</div>\n        <div class=\"rbtn-name\">Phun sương</div>\n        <div class=\"rbtn-state\" id=\"rs-5\">○ TẮT</div>\n      </div>\n      <div class=\"led-card\" id=\"r-6\">\n        <div style=\"display:flex; align-items:center; gap:8px;\">\n          <div class=\"rbtn-icon\">💡</div>\n          <div class=\"rbtn-name\" style=\"font-size:13px;\">Đèn LED PWM</div>\n        </div>\n        <div class=\"led-steps\">\n          <button class=\"step-btn active\" id=\"led-0\" onclick=\"APP.setLED(0)\">OFF</button>\n          <button class=\"step-btn\" id=\"led-25\" onclick=\"APP.setLED(25)\">25%</button>\n          <button class=\"step-btn\" id=\"led-50\" onclick=\"APP.setLED(50)\">50%</button>\n          <button class=\"step-btn\" id=\"led-75\" onclick=\"APP.setLED(75)\">75%</button>\n          <button class=\"step-btn\" id=\"led-100\" onclick=\"APP.setLED(100)\">100%</button>\n        </div>\n        <div class=\"led-info\">Độ sáng: <span id=\"v-led\">0</span>%</div>\n      </div>\n      <div class=\"rbtn\" id=\"r-8\" onclick=\"APP.toggleRelay(8)\">\n        <div class=\"rbtn-icon\">🛡️</div>\n        <div class=\"rbtn-name\">Bơm BVTV</div>\n        <div class=\"rbtn-state\" id=\"rs-8\">○ TẮT</div>\n      </div>\n      <div class=\"rbtn\" id=\"r-9\" onclick=\"APP.toggleRelay(9)\">\n        <div class=\"rbtn-icon\">💨</div>\n        <div class=\"rbtn-name\">Van CO₂</div>\n        <div class=\"rbtn-state\" id=\"rs-9\">○ TẮT</div>\n      </div>\n      <div class=\"rbtn\" id=\"r-10\" onclick=\"APP.toggleRelay(10)\">\n        <div class=\"rbtn-icon\">🔀</div>\n        <div class=\"rbtn-name\">Van chia vùng</div>\n        <div class=\"rbtn-state\" id=\"rs-10\">○ TẮT</div>\n      </div>\n    </div>\n\n    <div class=\"sec\">🏠 Servo (Chỉ khi THỦ CÔNG)</div>\n    <div class=\"servo-row\">\n      <div class=\"servo-card\">\n        <div class=\"servo-label\">🏠 Mái che</div>\n        <input type=\"range\" class=\"servo-slider\" id=\"roof-sl\" min=\"0\" max=\"100\" value=\"0\"\n                    oninput=\"document.getElementById('v-roof').textContent=this.value\"\n                    onchange=\"APP.setServo('roof',this.value)\" disabled>\n        <div class=\"servo-pct\"><span id=\"v-roof\">0</span>% đóng</div>\n      </div>\n      <div class=\"servo-card\">\n        <div class=\"servo-label\">🕸️ Lưới che</div>\n        <input type=\"range\" class=\"servo-slider\" id=\"net-sl\" min=\"0\" max=\"100\" value=\"0\"\n                    oninput=\"document.getElementById('v-net').textContent=this.value\"\n                    onchange=\"APP.setServo('net',this.value)\" disabled>\n        <div class=\"servo-pct\"><span id=\"v-net\">0</span>% đóng</div>\n      </div>\n    </div>\n\n    <div class=\"sec\">⏱️ Thời Gian Chạy & Cooldown</div>\n    <div class=\"runtime-grid\" id=\"rt-grid\"></div>\n\n  </div>\n  <div class=\"page\" id=\"page-sched\">\n    <div class=\"sched-wrap\">\n      <div class=\"sched-topbar\">\n        <div>\n          <div class=\"sec\" style=\"border:none;margin:0;padding:0;\">⏰ Lịch Trình (Chỉ chạy ở chế độ Thủ công)</div>\n          <div class=\"sched-hint\">Lệnh tự kích hoạt sẽ đi qua trạm kiểm duyệt an toàn chung</div>\n        </div>\n        <button class=\"add-btn\" onclick=\"APP.openModal()\">+ Thêm Lịch</button>\n      </div>\n      <div id=\"sched-empty\"\n        style=\"text-align:center;color:#9e9e9e;padding:40px 20px;font-size:14px;background:#fff;border-radius:12px;border:1.5px dashed #cfd8dc;\">\n        📭 Chưa có lịch trình nào được thiết lập.\n      </div>\n      <div id=\"sched-list\"></div>\n    </div>\n  </div>\n</div>\n\n<div class=\"modal-ov\" id=\"modal\">\n  <div class=\"modal-box\">\n    <div class=\"modal-title\" id=\"modal-ttl\">➕ Thêm Lịch</div>\n    <input type=\"hidden\" id=\"m-id\">\n    <div class=\"fm-row\">\n      <label class=\"fm-lbl\">Thiết bị</label>\n      <select id=\"m-dev\" class=\"fm-inp\" onchange=\"APP.onDevChange()\">\n                <option value=\"1\">🌀 R1 – Quạt làm mát</option>\n                <option value=\"2\">🔥 R2 – Sưởi điện</option>\n                <option value=\"3\">💧 R3 – Bơm nước</option>\n                <option value=\"4\">🧪 R4 – Bơm phân bón</option>\n                <option value=\"5\">🌫️ R5 – Phun sương</option>\n                <option value=\"6\">💡 R6 – Đèn LED PWM</option>\n                <option value=\"8\">🛡️ R8 – Bơm BVTV</option>\n                <option value=\"9\">💨 R9 – Van CO₂</option>\n                <option value=\"10\">🔀 R10 – Van chia vùng tưới</option>\n            </select>\n    </div>\n    <div class=\"fm-row\" id=\"m-act-row\">\n      <label class=\"fm-lbl\">Hành động</label>\n      <select id=\"m-act\" class=\"fm-inp\">\n                <option value=\"1\">✅ BẬT (ON)</option>\n                <option value=\"0\">❌ TẮT (OFF)</option>\n            </select>\n    </div>\n    <div class=\"fm-row\" id=\"m-led-row\" style=\"display:none;\">\n      <label class=\"fm-lbl\">Độ sáng LED (%)</label>\n      <select id=\"m-led\" class=\"fm-inp\">\n                <option value=\"0\">0% – Tắt hoàn toàn</option>\n                <option value=\"25\">25%</option>\n                <option value=\"50\">50%</option>\n                <option value=\"75\">75%</option>\n                <option value=\"100\" selected>100% – Sáng tối đa</option>\n            </select>\n    </div>\n    <div class=\"fm-row\">\n      <label class=\"fm-lbl\">Thời gian (giờ:phút)</label>\n      \n      <input type=\"time\" id=\"m-time\" class=\"fm-inp\" value=\"08:00\">\n    </div>\n    <div class=\"fm-row\">\n      <label class=\"fm-lbl\">Kiểu lịch</label>\n      <select id=\"m-mode\" class=\"fm-inp\" onchange=\"APP.onModeChange()\">\n                <option value=\"repeat\">🔁 Lặp lại theo ngày</option>\n                <option value=\"once\">📅 Chạy 1 lần duy nhất</option>\n            </select>\n    </div>\n    <div class=\"fm-row\" id=\"m-days-row\">\n      <label class=\"fm-lbl\">Ngày trong tuần</label>\n      <div style=\"display:flex;gap:6px;flex-wrap:wrap;\">\n        <button class=\"day-btn active\" data-d=\"1\" onclick=\"this.classList.toggle('active')\">T2</button>\n        <button class=\"day-btn\" data-d=\"2\" onclick=\"this.classList.toggle('active')\">T3</button>\n        <button class=\"day-btn\" data-d=\"3\" onclick=\"this.classList.toggle('active')\">T4</button>\n        <button class=\"day-btn\" data-d=\"4\" onclick=\"this.classList.toggle('active')\">T5</button>\n        <button class=\"day-btn\" data-d=\"5\" onclick=\"this.classList.toggle('active')\">T6</button>\n        <button class=\"day-btn\" data-d=\"6\" onclick=\"this.classList.toggle('active')\">T7</button>\n        <button class=\"day-btn\" data-d=\"0\" onclick=\"this.classList.toggle('active')\">CN</button>\n      </div>\n    </div>\n    <div class=\"fm-row\" id=\"m-date-row\" style=\"display:none;\">\n      <label class=\"fm-lbl\">Ngày thực hiện</label>\n      <input type=\"date\" id=\"m-date\" class=\"fm-inp\">\n    </div>\n    <div class=\"modal-footer\">\n      <button class=\"btn-cancel\" onclick=\"APP.closeModal()\">Hủy</button>\n      <button class=\"btn-save\" onclick=\"APP.saveSchedule()\">💾 Lưu Lịch</button>\n    </div>\n  </div>\n</div>\n\n<div class=\"modal-ov\" id=\"conflict-modal\" style=\"z-index: 1000;\">\n  <div class=\"conflict-box\">\n    <div class=\"conflict-icon\">🚧</div>\n    <div class=\"conflict-title\">Lệnh Bị Chặn Do Xung Đột!</div>\n    <div class=\"conflict-msg\" id=\"conflict-msg-text\">\n      Lý do xung đột sẽ hiển thị ở đây...\n    </div>\n    <div class=\"modal-footer\">\n      <button class=\"btn-cancel\" onclick=\"APP.cancelOverride()\">❌ Hủy bỏ</button>\n      <button class=\"btn-force\" onclick=\"APP.forceOverride()\">✅ Vẫn Ép Chạy</button>\n    </div>\n  </div>\n</div>\n\n<script>\n  (function(scope){\n'use strict';\nvar DN=['','Quạt làm mát','Sưởi điện','Bơm nước','Bơm phân bón','Phun sương','Đèn LED','','Bơm BVTV','Van CO₂','Van chia vùng'];\nvar DI=['','🌀','🔥','💧','🧪','🌫️','💡','','🛡️','💨','🔀'];\nvar DAYS=['CN','T2','T3','T4','T5','T6','T7'];\n\nvar st={mode:'0',fb:false,r:{1:0,2:0,3:0,4:0,5:0,6:0,8:0,9:0,10:0},led:0,roofP:0,netP:0,_conn:false};\nvar schedules=[],rtData={};\n\nwindow.APP={};\n\nAPP.go=function(n){\n  ['dash','sched'].forEach(function(p){\n    document.getElementById('page-'+p).classList.toggle('active',p===n);\n    document.getElementById('nav-'+p).classList.toggle('active',p===n);\n  });\n  if(n==='sched') APP.renderSched();\n};\n\nfunction fmt(v,d){if(v===undefined||v===null||v==='')return '--';var n=parseFloat(v);if(isNaN(n))return String(v);return n.toFixed(d!==undefined?d:1);}\n\nfunction upd(){\n  var b=document.getElementById('mqtt-badge');\n  if(b){b.textContent=st._conn?'● ĐÃ KẾT NỐI':'● MẤT KẾT NỐI';b.className='mqtt-badge '+(st._conn?'ok':'err');}\n  var isA=(st.mode==='1');\n  var m1=document.getElementById('mode-1'),m0=document.getElementById('mode-0');\n  if(m1)m1.className='mode-btn'+(isA&&!st.fb?' active':st.fb?' active fallback':'');\n  if(m0)m0.className='mode-btn'+(!isA?' active':'');\n  var ah=document.getElementById('auto-hint');\n  if(ah) ah.textContent=isA?(st.fb?'(Fallback)':'(Tự động – relay bị khóa)'):'';\n  \n  // CẬP NHẬT THÔNG SỐ CẢM BIẾN\n  var sf=[['temp_in',1],['humid_in',1],['temp_out',1],['humid_out',1],['light_in',0],['light_out',0],['soil',1],['water',1],['ph',2],['co2',0],['wind',1]];\n  \n  sf.forEach(function(p){\n    var el=document.getElementById('v-'+p[0]);\n    if(el && st[p[0]]!==undefined) el.textContent=fmt(st[p[0]],p[1]);\n    \n    // Reset toàn bộ màu sắc và chữ cảnh báo trước khi check ngưỡng\n    var card = document.getElementById('cd-'+p[0]);\n    if(card) card.className = 'card';\n    var errText = document.getElementById('er-'+p[0]);\n    if(errText) errText.textContent = '';\n  });\n\n  // --- LOGIC CẢNH BÁO VƯỢT NGƯỠNG (CHỈ HIỂN THỊ CHỮ TRONG CARD, KHÔNG BANNER) ---\n  var cTempIn = document.getElementById('cd-temp_in');\n  if(cTempIn && parseFloat(st.temp_in) > 40){\n    cTempIn.className = 'card danger';\n    document.getElementById('er-temp_in').textContent = '⚠️ Quá nóng!';\n  }\n\n  var cWater = document.getElementById('cd-water');\n  if(cWater && parseFloat(st.water) < 20){\n    cWater.className = 'card danger';\n    document.getElementById('er-water').textContent = '⚠️ Cạn nước!';\n  }\n\n  var cCO2 = document.getElementById('cd-co2');\n  if(cCO2 && parseFloat(st.co2) > 1500){\n    cCO2.className = 'card danger';\n    document.getElementById('er-co2').textContent = '⚠️ CO2 cao!';\n  }\n  \n  var cSoil = document.getElementById('cd-soil');\n  if(cSoil && parseFloat(st.soil) < 30){\n    cSoil.className = 'card danger';\n    document.getElementById('er-soil').textContent = '⚠️ Đất khô!';\n  }\n\n  function alt(id,val,on,off,isDanger){\n    var el=document.getElementById('v-'+id),c=document.getElementById('c-'+id);\n    var yes=(val==='1'||val===1||val===true);\n    if(el){el.textContent=yes?on:off;el.style.color=yes?'#c62828':'#424242';}\n    if(c) c.className='card'+(yes&&isDanger?' danger':'');\n  }\n  alt('flame',st.flame,'🔥 PHÁT HIỆN CHÁY','An toàn',true);\n  alt('pir',  st.pir,  '🚶 CÓ NGƯỜI','Không',false);\n  alt('rain', st.rain, '🌧️ Đang mưa','Trời tạnh',false);\n  \n  [1,2,3,4,5,8,9,10].forEach(function(n){\n    var rb=document.getElementById('r-'+n),rs=document.getElementById('rs-'+n);\n    var on=(st.r[n]===1||st.r[n]==='1');\n    if(rb) rb.className='rbtn'+(on?' on':'')+(isA?' disabled':'');\n    if(rs) rs.textContent=on?'● BẬT':'○ TẮT';\n  });\n  \n  var lb=parseInt(st.led)||0;\n  var lc=document.getElementById('r-6');\n  if(lc) lc.className='led-card'+(lb>0?' on':'')+(isA?' disabled':'');\n  var vl=document.getElementById('v-led');\n  if(vl) vl.textContent=lb;\n  var steps=[0,25,50,75,100];\n  steps.forEach(function(v){\n    var btn=document.getElementById('led-'+v);\n    if(btn) btn.className='step-btn'+(v===lb?' active':'');\n  });\n  \n  var rs2=document.getElementById('roof-sl'),ns=document.getElementById('net-sl');\n  if(rs2){rs2.value=st.roofP;rs2.disabled=isA;}\n  if(ns){ns.value=st.netP;ns.disabled=isA;}\n  var vr=document.getElementById('v-roof'),vn=document.getElementById('v-net');\n  if(vr) vr.textContent=st.roofP;\n  if(vn) vn.textContent=st.netP;\n  updRuntime();\n}\n\nfunction updRuntime(){\n  var g=document.getElementById('rt-grid');if(!g)return;\n  var devs=[{n:3,nm:'Bơm nước',ic:'💧'},{n:4,nm:'Bơm phân',ic:'🧪'},{n:5,nm:'Phun sương',ic:'🌫️'},{n:8,nm:'Bơm BVTV',ic:'🛡️'},{n:10,nm:'Van tưới',ic:'🔀'}];\n  g.innerHTML=devs.map(function(d){\n    var run=rtData['r'+d.n+'_run_s']||0;\n    var max=rtData['r'+d.n+'_max_s']||300;\n    var tout=rtData['r'+d.n+'_timeout']||0;\n    var pct=Math.min(100,Math.round(run/max*100));\n    var on=(st.r[d.n]===1||st.r[d.n]==='1');\n    var info=tout?'⏸️ Cooldown '+( rtData['r'+d.n+'_cd_s']||'...')+'s':on?run+'s / '+max+'s':'--';\n    return '<div class=\"rt-card'+(tout?' cd':'')+'\">'+'<div class=\"rt-name\">'+d.ic+' '+d.nm+'</div>'+'<div class=\"rt-bar-bg\"><div class=\"rt-bar\" style=\"width:'+pct+'%\"></div></div>'+'<div class=\"rt-info\">'+info+'</div></div>';\n  }).join('');\n}\n\nAPP.setMode=function(m){\n  if(st.mode===m&&!st.fb)return;\n  st.mode=m;st.fb=false;upd();\n  if(typeof scope !== 'undefined' && scope.send) scope.send({topic:'nhakinh/control/mode',payload:m});\n};\n\nAPP.toggleRelay=function(n){\n  if(st.mode==='1')return;\n  var cur=(st.r[n]===1||st.r[n]==='1');\n  var nv=cur?0:1;\n  // Gửi lệnh MQTT\n  if(typeof scope !== 'undefined' && scope.send) scope.send({topic:'nhakinh/control/relay'+n,payload:String(nv)});\n};\n\nAPP.setLED=function(pct){\n  if(st.mode==='1')return;\n  if(typeof scope !== 'undefined' && scope.send) scope.send({topic:'nhakinh/control/led/brightness',payload:String(pct)});\n};\n\nAPP.setServo=function(which,pct){\n  if(st.mode==='1')return;\n  pct=parseInt(pct)||0;\n  if(which==='roof'){st.roofP=pct;if(typeof scope !== 'undefined' && scope.send) scope.send({topic:'nhakinh/control/servo/roof/pct',payload:String(pct)});}\n  else{st.netP=pct;if(typeof scope !== 'undefined' && scope.send) scope.send({topic:'nhakinh/control/servo/net/pct',payload:String(pct)});}\n};\n\n// --- HÀM XỬ LÝ TRẠM KIỂM DUYỆT XUNG ĐỘT TỪ MODAL ---\nAPP.forceOverride=function(){\n  if(typeof scope !== 'undefined' && scope.send) scope.send({topic:'nhakinh/safety/force_override',payload:'yes'});\n  document.getElementById('conflict-modal').style.display='none';\n};\nAPP.cancelOverride=function(){\n  if(typeof scope !== 'undefined' && scope.send) scope.send({topic:'nhakinh/safety/force_override',payload:'no'});\n  document.getElementById('conflict-modal').style.display='none';\n};\n\nif(typeof scope !== 'undefined' && scope.$watch) {\n  scope.$watch('msg',function(m){\n    if(!m||m.payload===undefined)return;\n    var d=m.payload;\n    if(typeof d==='string'){\n      if(d==='online'||d==='offline'){st._conn=(d==='online');upd();return;}\n      try{d=JSON.parse(d);}catch(e){return;}\n    }\n    if(typeof d!=='object'||d===null)return;\n    st._conn=true;\n\n    // HIỂN THỊ CẢNH BÁO BẰNG MODAL (Duy nhất 1 chỗ)\n    if(d._conflict_warn || d._safety_warn){\n      document.getElementById('conflict-msg-text').textContent = d._conflict_warn || d._safety_warn;\n      document.getElementById('conflict-modal').style.display = 'flex';\n      return; \n    }\n    \n    // NHẬN DỮ LIỆU CẢM BIẾN\n    ['temp_in','humid_in','temp_out','humid_out','light_in','light_out','soil','water','ph','co2','wind',\n     'rain','flame','pir','pending_cmd'].forEach(function(k){\n      if(d[k]!==undefined) st[k]=d[k];\n    });\n\n    for(var n=1;n<=10;n++){if(d['relay'+n]!==undefined) st.r[n]=d['relay'+n];}\n    if(d.led_brightness!==undefined) st.led=parseInt(d.led_brightness)||0;\n    if(d.servo_roof_pct!==undefined) st.roofP=parseInt(d.servo_roof_pct)||0;\n    if(d.servo_net_pct!==undefined)  st.netP=parseInt(d.servo_net_pct)||0;\n    if(d.mode!==undefined){st.fb=(d.mode==='AUTO_FALLBACK');st.mode=(d.mode==='AUTO'||d.mode==='AUTO_FALLBACK'||d.mode==='1')?'1':'0';}\n    if(d._runtime) rtData=d._runtime;\n    if(d._schedules&&Array.isArray(d._schedules)){schedules=d._schedules;APP.renderSched();}\n    upd();\n  });\n}\n\nAPP.renderSched=function(){\n  var list=document.getElementById('sched-list');\n  var empty=document.getElementById('sched-empty');\n  if(!list||!empty)return;\n  if(!schedules.length){empty.style.display='block';list.innerHTML='';return;}\n  empty.style.display='none';\n  list.innerHTML=schedules.map(function(s){\n    var devN=DN[s.device]||('R'+s.device);var devI=DI[s.device]||'⚙️';\n    var actStr=s.device==6?('💡 Sáng '+s.ledBright+'%'):(s.action==='1'||s.action===1?'✅ BẬT':'❌ TẮT');\n    var modeStr=s.mode==='once'?('📅 '+s.date):('🔁 '+(s.days||[]).map(function(d){return DAYS[d];}).join(', '));\n    return '<div class=\"sched-item'+(s.enabled?'':' disabled-item')+'\">'+'<div class=\"sched-info\">'+'<div class=\"sched-name\">'+devI+' R'+s.device+' – '+devN+'</div>'+'<div class=\"sched-sub\">'+actStr+' lúc '+s.time+' · '+modeStr+'</div></div>'+'<div class=\"sched-acts\">'+'<input type=\"checkbox\"'+(s.enabled?' checked':'')+' onchange=\"APP.toggleSched(\\''+s.id+'\\')\" style=\"width:18px;height:18px;cursor:pointer;\">'+'<button onclick=\"APP.editSched(\\''+s.id+'\\')\" style=\"color:#1976d2;border-color:#1976d2;background:#e3f2fd;\">✏️</button>'+'<button onclick=\"APP.delSched(\\''+s.id+'\\')\"  style=\"color:#c62828;border-color:#c62828;background:#ffebee;\">🗑️</button>'+'</div></div>';\n  }).join('');\n};\n\nAPP.onModeChange=function(){\n  var m=document.getElementById('m-mode').value;\n  document.getElementById('m-days-row').style.display=m==='repeat'?'block':'none';\n  document.getElementById('m-date-row').style.display=m==='once'?'block':'none';\n};\nAPP.onDevChange=function(){\n  var dev=parseInt(document.getElementById('m-dev').value);\n  document.getElementById('m-led-row').style.display=dev===6?'block':'none';\n  document.getElementById('m-act-row').style.display=dev===6?'none':'block';\n};\nAPP.openModal=function(){\n  document.getElementById('modal-ttl').textContent='➕ Thêm Lịch';\n  document.getElementById('m-id').value='';\n  document.getElementById('m-dev').value='1';\n  document.getElementById('m-act').value='1';\n  document.getElementById('m-time').value='08:00';\n  document.getElementById('m-mode').value='repeat';\n  document.getElementById('m-led').value='100';\n  var td=new Date();\n  document.getElementById('m-date').value=td.getFullYear()+'-'+String(td.getMonth()+1).padStart(2,'0')+'-'+String(td.getDate()).padStart(2,'0');\n  document.querySelectorAll('.day-btn').forEach(function(b,i){b.className='day-btn'+(i===0?' active':'');});\n  APP.onModeChange();APP.onDevChange();\n  document.getElementById('modal').style.display='flex';\n};\nAPP.closeModal=function(){document.getElementById('modal').style.display='none';};\nAPP.editSched=function(id){\n  var s=schedules.find(function(x){return x.id===id;});if(!s)return;\n  document.getElementById('modal-ttl').textContent='✏️ Sửa Lịch';\n  document.getElementById('m-id').value=id;\n  document.getElementById('m-dev').value=String(s.device);\n  document.getElementById('m-act').value=String(s.action||'1');\n  document.getElementById('m-time').value=(s.time||'08:00').substring(0,5);\n  document.getElementById('m-mode').value=s.mode||'repeat';\n  document.getElementById('m-led').value=String(s.ledBright||100);\n  document.getElementById('m-date').value=s.date||'';\n  if(s.mode==='repeat'&&s.days){\n    document.querySelectorAll('.day-btn').forEach(function(b){\n      b.className='day-btn'+(s.days.indexOf(parseInt(b.getAttribute('data-d')))>=0?' active':'');\n    });\n  }\n  APP.onModeChange();APP.onDevChange();\n  document.getElementById('modal').style.display='flex';\n};\nAPP.saveSchedule=function(){\n  var editId=document.getElementById('m-id').value;\n  var dev=parseInt(document.getElementById('m-dev').value);\n  var act=document.getElementById('m-act').value;\n  var time=document.getElementById('m-time').value; // HH:mm\n  var mode=document.getElementById('m-mode').value;\n  var date=document.getElementById('m-date').value;\n  var ledB=parseInt(document.getElementById('m-led').value)||100;\n  if(!time){alert('Vui lòng chọn thời gian!');return;}\n  if(mode==='once'&&!date){alert('Vui lòng chọn ngày!');return;}\n  var days=[];\n  if(mode==='repeat'){\n    document.querySelectorAll('.day-btn').forEach(function(b){\n      if(b.classList.contains('active')) days.push(parseInt(b.getAttribute('data-d')));\n    });\n    if(!days.length){alert('Chọn ít nhất 1 ngày!');return;}\n  }\n  var finalAct=dev===6?(ledB>0?'1':'0'):act;\n  var entry={\n    id:editId||('s'+Date.now()),device:dev,action:finalAct,\n    ledBright:dev===6?ledB:undefined,time:time,mode:mode,\n    date:mode==='once'?date:undefined,days:mode==='repeat'?days:undefined,\n    enabled:true,lastRunKey:''\n  };\n  if(editId){var idx=schedules.findIndex(function(s){return s.id===editId;});if(idx>=0)schedules[idx]=entry;}else{schedules.push(entry);}\n  APP.closeModal();APP.renderSched();\n  if(typeof scope !== 'undefined' && scope.send) scope.send({topic:'nhakinh/ui/schedules',payload:JSON.stringify(schedules)});\n};\nAPP.delSched=function(id){\n  if(!confirm('Xác nhận xóa lịch này?'))return;\n  schedules=schedules.filter(function(x){return x.id!==id;});\n  APP.renderSched();\n  if(typeof scope !== 'undefined' && scope.send) scope.send({topic:'nhakinh/ui/schedules',payload:JSON.stringify(schedules)});\n};\nAPP.toggleSched=function(id){\n  var s=schedules.find(function(x){return x.id===id;});if(!s)return;\n  s.enabled=!s.enabled;\n  APP.renderSched();\n  if(typeof scope !== 'undefined' && scope.send) scope.send({topic:'nhakinh/ui/schedules',payload:JSON.stringify(schedules)});\n};\n\nfunction tick(){var el=document.getElementById('curr-time');if(el)el.textContent=new Date().toLocaleTimeString('vi-VN',{hour12:false});}\nsetInterval(tick,1000);tick();\nAPP.renderSched();upd();\n})(typeof scope !== 'undefined' ? scope : {});\n</script>",
+        "storeOutMessages": true,
+        "fwdInMessages": true,
+        "resendOnRefresh": true,
+        "templateScope": "local",
+        "className": "",
+        "x": 690,
+        "y": 120,
+        "wires": [
+            [
+                "67d78d3f4c0d5f1a"
+            ]
+        ]
+    },
+    {
+        "id": "17bf2feb5ac58d68",
+        "type": "ui_template",
+        "z": "a20d44981e110a47",
+        "group": "c41dbf695a5fff69",
+        "name": "📈 Biểu Đồ 11 Thông Số v9.5",
+        "order": 1,
+        "width": "25",
+        "height": "25",
+        "format": "<style>\n  *,\n  *::before,\n  *::after {\n    box-sizing: border-box;\n    margin: 0;\n    padding: 0\n  }\n\n  html,\n  body,\n  .nr-dashboard,\n  .nr-dashboard-main,\n  .nr-dashboard-scroll,\n  md-content,\n  .md-default-theme,\n  .nr-page {\n    width: 100% !important;\n    height: 100% !important;\n    overflow: hidden !important;\n    max-width: none !important;\n  }\n\n  .chart-app {\n    position: fixed;\n    top: 64px;\n    left: 0;\n    right: 0;\n    bottom: 0;\n    height: calc(100vh - 64px);\n    z-index: 40;\n    font-family: 'Segoe UI', sans-serif;\n    background: #f0f9f4;\n    overflow-y: auto;\n    padding: 16px;\n  }\n\n  @media (max-width: 599px) {\n    .chart-app {\n      top: 56px;\n      height: calc(100vh - 56px);\n      padding: 11px;\n    }\n  }\n\n  .chart-title {\n    font-size: 14px;\n    font-weight: 900;\n    color: #1b5e20;\n    padding: 6px 0 10px;\n    border-bottom: 2px solid #c8e6c9;\n    margin-bottom: 12px;\n  }\n\n  .gauge-grid {\n    display: grid;\n    grid-template-columns: repeat(auto-fill, minmax(145px, 1fr));\n    gap: 10px;\n    margin-bottom: 16px;\n  }\n\n  .gauge-card {\n    background: #fff;\n    border-radius: 13px;\n    padding: 12px;\n    box-shadow: 0 2px 7px rgba(0, 0, 0, .07);\n    display: flex;\n    flex-direction: column;\n    align-items: center;\n    gap: 5px;\n  }\n\n  .gauge-lbl {\n    font-size: 10px;\n    font-weight: 700;\n    color: #616161;\n    text-transform: uppercase;\n    letter-spacing: .4px;\n  }\n\n  .gauge-svg {\n    width: 100px;\n    height: 64px;\n  }\n\n  .gauge-val {\n    font-size: 16px;\n    font-weight: 800;\n  }\n\n  .gauge-unit {\n    font-size: 10px;\n    color: #9e9e9e;\n  }\n\n  .chart-sec {\n    font-size: 12px;\n    font-weight: 700;\n    color: #2e7d32;\n    border-bottom: 2px solid #e8f5e9;\n    padding-bottom: 4px;\n    text-transform: uppercase;\n    letter-spacing: .7px;\n    margin-bottom: 10px;\n    margin-top: 10px;\n  }\n\n  .chart-wrap {\n    background: #fff;\n    border-radius: 13px;\n    padding: 12px;\n    box-shadow: 0 2px 7px rgba(0, 0, 0, .07);\n    margin-bottom: 10px;\n  }\n\n  .chart-lbl {\n    font-size: 12px;\n    font-weight: 700;\n    margin-bottom: 5px;\n  }\n\n  canvas.chart-canvas {\n    width: 100% !important;\n    height: 160px !important;\n  }\n\n  .hist-note {\n    font-size: 11px;\n    color: #9e9e9e;\n    margin-top: 6px;\n    text-align: center;\n  }\n</style>\n\n<div class=\"chart-app\">\n  <div class=\"chart-title\">📈 Biểu Đồ & Gauge – 10 lần đo gần nhất (10 giây/lần)</div>\n\n  <div class=\"gauge-grid\">\n    <div class=\"gauge-card\">\n      <div class=\"gauge-lbl\">🌡️ Nhiệt Trong</div><svg class=\"gauge-svg\" viewBox=\"0 0 100 64\">\n        <path d=\"M8 60 A44 44 0 0 1 92 60\" fill=\"none\" stroke=\"#e0e0e0\" stroke-width=\"9\" stroke-linecap=\"round\" />\n        <path id=\"g-temp_in\" d=\"M8 60 A44 44 0 0 1 92 60\" fill=\"none\" stroke=\"#e57373\" stroke-width=\"9\"\n          stroke-linecap=\"round\" stroke-dasharray=\"138\" stroke-dashoffset=\"138\" /><text x=\"50\" y=\"58\"\n          text-anchor=\"middle\" font-size=\"15\" font-weight=\"800\" fill=\"#c62828\" id=\"gv-temp_in\">--</text>\n      </svg>\n      <div class=\"gauge-unit\">°C (0–50)</div>\n    </div>\n    <div class=\"gauge-card\">\n      <div class=\"gauge-lbl\">💧 Ẩm Trong</div><svg class=\"gauge-svg\" viewBox=\"0 0 100 64\">\n        <path d=\"M8 60 A44 44 0 0 1 92 60\" fill=\"none\" stroke=\"#e0e0e0\" stroke-width=\"9\" stroke-linecap=\"round\" />\n        <path id=\"g-humid_in\" d=\"M8 60 A44 44 0 0 1 92 60\" fill=\"none\" stroke=\"#42a5f5\" stroke-width=\"9\"\n          stroke-linecap=\"round\" stroke-dasharray=\"138\" stroke-dashoffset=\"138\" /><text x=\"50\" y=\"58\"\n          text-anchor=\"middle\" font-size=\"15\" font-weight=\"800\" fill=\"#1565c0\" id=\"gv-humid_in\">--</text>\n      </svg>\n      <div class=\"gauge-unit\">% (0–100)</div>\n    </div>\n    <div class=\"gauge-card\">\n      <div class=\"gauge-lbl\">🌡️ Nhiệt Ngoài</div><svg class=\"gauge-svg\" viewBox=\"0 0 100 64\">\n        <path d=\"M8 60 A44 44 0 0 1 92 60\" fill=\"none\" stroke=\"#e0e0e0\" stroke-width=\"9\" stroke-linecap=\"round\" />\n        <path id=\"g-temp_out\" d=\"M8 60 A44 44 0 0 1 92 60\" fill=\"none\" stroke=\"#ff8a65\" stroke-width=\"9\"\n          stroke-linecap=\"round\" stroke-dasharray=\"138\" stroke-dashoffset=\"138\" /><text x=\"50\" y=\"58\"\n          text-anchor=\"middle\" font-size=\"15\" font-weight=\"800\" fill=\"#bf360c\" id=\"gv-temp_out\">--</text>\n      </svg>\n      <div class=\"gauge-unit\">°C (0–50)</div>\n    </div>\n    <div class=\"gauge-card\">\n      <div class=\"gauge-lbl\">💧 Ẩm Ngoài</div><svg class=\"gauge-svg\" viewBox=\"0 0 100 64\">\n        <path d=\"M8 60 A44 44 0 0 1 92 60\" fill=\"none\" stroke=\"#e0e0e0\" stroke-width=\"9\" stroke-linecap=\"round\" />\n        <path id=\"g-humid_out\" d=\"M8 60 A44 44 0 0 1 92 60\" fill=\"none\" stroke=\"#90caf9\" stroke-width=\"9\"\n          stroke-linecap=\"round\" stroke-dasharray=\"138\" stroke-dashoffset=\"138\" /><text x=\"50\" y=\"58\"\n          text-anchor=\"middle\" font-size=\"15\" font-weight=\"800\" fill=\"#1565c0\" id=\"gv-humid_out\">--</text>\n      </svg>\n      <div class=\"gauge-unit\">% (0–100)</div>\n    </div>\n    <div class=\"gauge-card\">\n      <div class=\"gauge-lbl\">☀️ Sáng Trong</div><svg class=\"gauge-svg\" viewBox=\"0 0 100 64\">\n        <path d=\"M8 60 A44 44 0 0 1 92 60\" fill=\"none\" stroke=\"#e0e0e0\" stroke-width=\"9\" stroke-linecap=\"round\" />\n        <path id=\"g-light_in\" d=\"M8 60 A44 44 0 0 1 92 60\" fill=\"none\" stroke=\"#ffd54f\" stroke-width=\"9\"\n          stroke-linecap=\"round\" stroke-dasharray=\"138\" stroke-dashoffset=\"138\" /><text x=\"50\" y=\"58\"\n          text-anchor=\"middle\" font-size=\"12\" font-weight=\"800\" fill=\"#f57f17\" id=\"gv-light_in\">--</text>\n      </svg>\n      <div class=\"gauge-unit\">lux (0–15k)</div>\n    </div>\n    <div class=\"gauge-card\">\n      <div class=\"gauge-lbl\">☀️ Sáng Ngoài</div><svg class=\"gauge-svg\" viewBox=\"0 0 100 64\">\n        <path d=\"M8 60 A44 44 0 0 1 92 60\" fill=\"none\" stroke=\"#e0e0e0\" stroke-width=\"9\" stroke-linecap=\"round\" />\n        <path id=\"g-light_out\" d=\"M8 60 A44 44 0 0 1 92 60\" fill=\"none\" stroke=\"#ffcc02\" stroke-width=\"9\"\n          stroke-linecap=\"round\" stroke-dasharray=\"138\" stroke-dashoffset=\"138\" /><text x=\"50\" y=\"58\"\n          text-anchor=\"middle\" font-size=\"12\" font-weight=\"800\" fill=\"#e65100\" id=\"gv-light_out\">--</text>\n      </svg>\n      <div class=\"gauge-unit\">lux (0–20k)</div>\n    </div>\n    <div class=\"gauge-card\">\n      <div class=\"gauge-lbl\">🌱 Độ ẩm Đất</div><svg class=\"gauge-svg\" viewBox=\"0 0 100 64\">\n        <path d=\"M8 60 A44 44 0 0 1 92 60\" fill=\"none\" stroke=\"#e0e0e0\" stroke-width=\"9\" stroke-linecap=\"round\" />\n        <path id=\"g-soil\" d=\"M8 60 A44 44 0 0 1 92 60\" fill=\"none\" stroke=\"#66bb6a\" stroke-width=\"9\"\n          stroke-linecap=\"round\" stroke-dasharray=\"138\" stroke-dashoffset=\"138\" /><text x=\"50\" y=\"58\"\n          text-anchor=\"middle\" font-size=\"15\" font-weight=\"800\" fill=\"#2e7d32\" id=\"gv-soil\">--</text>\n      </svg>\n      <div class=\"gauge-unit\">% (0–100)</div>\n    </div>\n    <div class=\"gauge-card\">\n      <div class=\"gauge-lbl\">🌊 Mực Nước</div><svg class=\"gauge-svg\" viewBox=\"0 0 100 64\">\n        <path d=\"M8 60 A44 44 0 0 1 92 60\" fill=\"none\" stroke=\"#e0e0e0\" stroke-width=\"9\" stroke-linecap=\"round\" />\n        <path id=\"g-water\" d=\"M8 60 A44 44 0 0 1 92 60\" fill=\"none\" stroke=\"#26c6da\" stroke-width=\"9\"\n          stroke-linecap=\"round\" stroke-dasharray=\"138\" stroke-dashoffset=\"138\" /><text x=\"50\" y=\"58\"\n          text-anchor=\"middle\" font-size=\"15\" font-weight=\"800\" fill=\"#00838f\" id=\"gv-water\">--</text>\n      </svg>\n      <div class=\"gauge-unit\">% (0–100)</div>\n    </div>\n    <div class=\"gauge-card\">\n      <div class=\"gauge-lbl\">🧪 pH</div><svg class=\"gauge-svg\" viewBox=\"0 0 100 64\">\n        <path d=\"M8 60 A44 44 0 0 1 92 60\" fill=\"none\" stroke=\"#e0e0e0\" stroke-width=\"9\" stroke-linecap=\"round\" />\n        <path id=\"g-ph\" d=\"M8 60 A44 44 0 0 1 92 60\" fill=\"none\" stroke=\"#ab47bc\" stroke-width=\"9\"\n          stroke-linecap=\"round\" stroke-dasharray=\"138\" stroke-dashoffset=\"138\" /><text x=\"50\" y=\"58\"\n          text-anchor=\"middle\" font-size=\"15\" font-weight=\"800\" fill=\"#6a1b9a\" id=\"gv-ph\">--</text>\n      </svg>\n      <div class=\"gauge-unit\">(4–9)</div>\n    </div>\n    <div class=\"gauge-card\">\n      <div class=\"gauge-lbl\">💨 CO₂</div><svg class=\"gauge-svg\" viewBox=\"0 0 100 64\">\n        <path d=\"M8 60 A44 44 0 0 1 92 60\" fill=\"none\" stroke=\"#e0e0e0\" stroke-width=\"9\" stroke-linecap=\"round\" />\n        <path id=\"g-co2\" d=\"M8 60 A44 44 0 0 1 92 60\" fill=\"none\" stroke=\"#ffa726\" stroke-width=\"9\"\n          stroke-linecap=\"round\" stroke-dasharray=\"138\" stroke-dashoffset=\"138\" /><text x=\"50\" y=\"58\"\n          text-anchor=\"middle\" font-size=\"12\" font-weight=\"800\" fill=\"#e65100\" id=\"gv-co2\">--</text>\n      </svg>\n      <div class=\"gauge-unit\">ppm (300–2k)</div>\n    </div>\n    <div class=\"gauge-card\">\n      <div class=\"gauge-lbl\">🌬️ Tốc độ gió</div><svg class=\"gauge-svg\" viewBox=\"0 0 100 64\">\n        <path d=\"M8 60 A44 44 0 0 1 92 60\" fill=\"none\" stroke=\"#e0e0e0\" stroke-width=\"9\" stroke-linecap=\"round\" />\n        <path id=\"g-wind\" d=\"M8 60 A44 44 0 0 1 92 60\" fill=\"none\" stroke=\"#4dd0e1\" stroke-width=\"9\"\n          stroke-linecap=\"round\" stroke-dasharray=\"138\" stroke-dashoffset=\"138\" /><text x=\"50\" y=\"58\"\n          text-anchor=\"middle\" font-size=\"15\" font-weight=\"800\" fill=\"#00838f\" id=\"gv-wind\">--</text>\n      </svg>\n      <div class=\"gauge-unit\">m/s (0–15)</div>\n    </div>\n  </div>\n\n  <div class=\"chart-sec\">📊 Biểu Đồ Lịch Sử – Cập nhật thời gian thực</div>\n  <div class=\"chart-wrap\">\n    <div class=\"chart-lbl\" style=\"color:#c62828;\">🌡️ Nhiệt Độ (°C)</div><canvas id=\"ch-temp\"\n      class=\"chart-canvas\"></canvas>\n  </div>\n  <div class=\"chart-wrap\">\n    <div class=\"chart-lbl\" style=\"color:#1565c0;\">💧 Độ Ẩm (%)</div><canvas id=\"ch-humid\" class=\"chart-canvas\"></canvas>\n  </div>\n  <div class=\"chart-wrap\">\n    <div class=\"chart-lbl\" style=\"color:#f57f17;\">☀️ Ánh Sáng (lux)</div><canvas id=\"ch-light\"\n      class=\"chart-canvas\"></canvas>\n  </div>\n  <div class=\"chart-wrap\">\n    <div class=\"chart-lbl\" style=\"color:#2e7d32;\">🌱 Đất & Nước (%)</div><canvas id=\"ch-soil\"\n      class=\"chart-canvas\"></canvas>\n  </div>\n  <div class=\"chart-wrap\">\n    <div class=\"chart-lbl\" style=\"color:#e65100;\">💨 CO₂ (ppm)</div><canvas id=\"ch-co2\" class=\"chart-canvas\"></canvas>\n  </div>\n  <div class=\"chart-wrap\">\n    <div class=\"chart-lbl\" style=\"color:#6a1b9a;\">🧪 pH & 🌬️ Gió</div><canvas id=\"ch-ph-wind\"\n      class=\"chart-canvas\"></canvas>\n  </div>\n  <div class=\"hist-note\">⏱️ Cập nhật 10 giây/lần · Không sử dụng Database lưu trữ dài hạn</div>\n</div>\n\n<script src=\"https://cdnjs.cloudflare.com/ajax/libs/Chart.js/3.9.1/chart.min.js\"></script>\n<script>\n  (function(scope){\nvar MAX=10;\nvar H={labels:[],tempIn:[],tempOut:[],humidIn:[],humidOut:[],lightIn:[],lightOut:[],soil:[],water:[],ph:[],co2:[],wind:[]};\nvar charts={};\n\nfunction mk(id,ds,yLabel,mn,mx){\n  var ctx=document.getElementById(id);if(!ctx)return null;\n  return new Chart(ctx,{type:'line',data:{labels:H.labels,datasets:ds},\n    options:{responsive:true,maintainAspectRatio:false,animation:{duration:0},\n      plugins:{legend:{labels:{font:{size:10},boxWidth:12}}},\n      scales:{x:{ticks:{font:{size:9},maxRotation:0}},y:{min:mn,max:mx,ticks:{font:{size:9}},title:{display:true,text:yLabel,font:{size:9}}}}}});\n}\nfunction initCharts(){\n  charts.temp=mk('ch-temp',[\n    {label:'Trong (°C)',data:H.tempIn,borderColor:'#e57373',backgroundColor:'rgba(229,115,115,.12)',tension:.35,fill:true,pointRadius:3},\n    {label:'Ngoài (°C)',data:H.tempOut,borderColor:'#ff8a65',backgroundColor:'rgba(255,138,101,.06)',tension:.35,fill:false,pointRadius:2,borderDash:[4,2]}],'°C',0,50);\n  charts.humid=mk('ch-humid',[\n    {label:'Trong (%)',data:H.humidIn,borderColor:'#42a5f5',backgroundColor:'rgba(66,165,245,.12)',tension:.35,fill:true,pointRadius:3},\n    {label:'Ngoài (%)',data:H.humidOut,borderColor:'#90caf9',backgroundColor:'rgba(144,202,249,.06)',tension:.35,fill:false,pointRadius:2,borderDash:[4,2]}],'%',0,100);\n  charts.light=mk('ch-light',[\n    {label:'Trong (lux)',data:H.lightIn,borderColor:'#ffd54f',backgroundColor:'rgba(255,213,79,.12)',tension:.35,fill:true,pointRadius:3},\n    {label:'Ngoài (lux)',data:H.lightOut,borderColor:'#ffcc02',backgroundColor:'rgba(255,204,2,.06)',tension:.35,fill:false,pointRadius:2,borderDash:[4,2]}],'lux',0,20000);\n  charts.soil=mk('ch-soil',[\n    {label:'Đất (%)',data:H.soil,borderColor:'#66bb6a',backgroundColor:'rgba(102,187,106,.12)',tension:.35,fill:true,pointRadius:3},\n    {label:'Nước (%)',data:H.water,borderColor:'#26c6da',backgroundColor:'rgba(38,198,218,.06)',tension:.35,fill:false,pointRadius:2}],'%',0,100);\n  charts.co2=mk('ch-co2',[{label:'CO₂ (ppm)',data:H.co2,borderColor:'#ffa726',backgroundColor:'rgba(255,167,38,.12)',tension:.35,fill:true,pointRadius:3}],'ppm',300,2000);\n  charts.phwind=mk('ch-ph-wind',[\n    {label:'pH',data:H.ph,borderColor:'#ab47bc',backgroundColor:'rgba(171,71,188,.12)',tension:.35,fill:true,pointRadius:3,yAxisID:'y'},\n    {label:'Gió (m/s)',data:H.wind,borderColor:'#4dd0e1',backgroundColor:'rgba(77,208,225,.06)',tension:.35,fill:false,pointRadius:2,yAxisID:'y1'}],\n    'pH',3,10);\n  if(charts.phwind){\n    charts.phwind.options.scales.y1={type:'linear',display:true,position:'right',min:0,max:15,ticks:{font:{size:9}},grid:{drawOnChartArea:false}};\n    charts.phwind.update();\n  }\n}\nfunction updGauge(id,val,mn,mx,col){\n  var el=document.getElementById('g-'+id),vl=document.getElementById('gv-'+id);\n  if(!el||!vl)return;\n  var pct=Math.max(0,Math.min(1,(val-mn)/(mx-mn)));\n  el.style.stroke=col;\n  el.style.strokeDashoffset=String(138*(1-pct));\n  vl.textContent=isNaN(val)?'--':(Math.abs(val)>=100?Math.round(val):val.toFixed(val%1===0?0:1));\n}\nfunction push(d){\n  var now=new Date().toLocaleTimeString('vi-VN',{hour12:false,hour:'2-digit',minute:'2-digit',second:'2-digit'});\n  H.labels.push(now);H.tempIn.push(d.ti);H.tempOut.push(d.to);\n  H.humidIn.push(d.hi);H.humidOut.push(d.ho);\n  H.lightIn.push(d.li);H.lightOut.push(d.lo);\n  H.soil.push(d.s);H.water.push(d.w);\n  H.ph.push(d.ph);H.co2.push(d.co2);H.wind.push(d.wind);\n  var keys=Object.keys(H);\n  if(H.labels.length>MAX) keys.forEach(function(k){H[k].shift();});\n  Object.values(charts).forEach(function(c){if(c)c.update();});\n}\nvar lastUp=0;\nvar isFirst=true;\nif(typeof scope !== 'undefined' && scope.$watch) {\n  scope.$watch('msg',function(m){\n    if(!m||!m.payload)return;\n    var d=m.payload;\n    if(typeof d==='string')try{d=JSON.parse(d);}catch(e){return;}\n    if(typeof d!=='object'||d===null)return;\n    var ti=parseFloat(d.temp_in||0),to=parseFloat(d.temp_out||0);\n    var hi=parseFloat(d.humid_in||0),ho=parseFloat(d.humid_out||0);\n    var li=parseFloat(d.light_in||0),lo=parseFloat(d.light_out||0);\n    var sl=parseFloat(d.soil||0),wt=parseFloat(d.water||0);\n    var ph=parseFloat(d.ph||0),co2=parseFloat(d.co2||0),wind=parseFloat(d.wind||0);\n    updGauge('temp_in', ti,0,50,'#e57373');\n    updGauge('humid_in',hi,0,100,'#42a5f5');\n    updGauge('temp_out',to,0,50,'#ff8a65');\n    updGauge('humid_out',ho,0,100,'#90caf9');\n    updGauge('light_in',li,0,15000,'#ffd54f');\n    updGauge('light_out',lo,0,20000,'#ffcc02');\n    updGauge('soil',sl,0,100,'#66bb6a');\n    updGauge('water',wt,0,100,'#26c6da');\n    updGauge('ph',ph,4,9,'#ab47bc');\n    updGauge('co2',co2,300,2000,'#ffa726');\n    updGauge('wind',wind,0,15,'#4dd0e1');\n    var now=Date.now();\n    // Tự động lưu 10s/lần và ép vẽ ngay lần tải đầu tiên\n    if(isFirst || now-lastUp>=10000){\n        lastUp=now; \n        isFirst=false;\n        push({ti:ti,to:to,hi:hi,ho:ho,li:li,lo:lo,s:sl,w:wt,ph:ph,co2:co2,wind:wind});\n    }\n  });\n}\nif(typeof Chart!=='undefined'){initCharts();}\nelse{var s2=document.createElement('script');s2.src='https://cdnjs.cloudflare.com/ajax/libs/Chart.js/3.9.1/chart.min.js';s2.onload=initCharts;document.head.appendChild(s2);}\n})(typeof scope !== 'undefined' ? scope : {});\n</script>",
+        "storeOutMessages": false,
+        "fwdInMessages": true,
+        "resendOnRefresh": true,
+        "templateScope": "local",
+        "className": "",
+        "x": 700,
+        "y": 200,
+        "wires": [
+            []
+        ]
+    },
+    {
+        "id": "ca5673e06e1ca3c8",
+        "type": "ui_template",
+        "z": "a20d44981e110a47",
+        "group": "96aab6234c3330cf",
+        "name": "📋 Nhật Ký 3 Loại + Text-To-Speech v9.5",
+        "order": 1,
+        "width": "25",
+        "height": "25",
+        "format": "<style>\n  /* ── RESET & BASE ── */\n  *,\n  *::before,\n  *::after {\n    box-sizing: border-box;\n    margin: 0;\n    padding: 0;\n  }\n\n  html,\n  body,\n  .nr-dashboard,\n  .nr-dashboard-main,\n  .nr-dashboard-scroll,\n  md-content,\n  .md-default-theme,\n  .nr-page {\n    width: 100% !important;\n    height: 100% !important;\n    overflow: hidden !important;\n    max-width: none !important;\n    padding: 0 !important;\n    margin: 0 !important;\n  }\n\n  /* ── MAIN APP CONTAINER ── */\n  .log-app {\n    position: fixed;\n    top: 64px;\n    left: 0;\n    right: 0;\n    bottom: 0;\n    height: calc(100vh - 64px);\n    z-index: 40;\n    font-family: 'Segoe UI', system-ui, sans-serif;\n    background: #f0f9f4;\n    display: flex;\n    flex-direction: column;\n    overflow: hidden;\n  }\n\n  @media (max-width: 599px) {\n    .log-app {\n      top: 56px;\n      height: calc(100vh - 56px);\n    }\n  }\n\n  /* ── HEADER & TABS ── */\n  .log-hdr {\n    background: #fff;\n    box-shadow: 0 2px 8px rgba(0, 0, 0, 0.06);\n    padding: 12px 16px;\n    flex-shrink: 0;\n    z-index: 2;\n  }\n\n  .log-title {\n    font-size: 15px;\n    font-weight: 800;\n    color: #1b5e20;\n    margin-bottom: 10px;\n    border-bottom: 2px solid #e8f5e9;\n    padding-bottom: 8px;\n  }\n\n  .log-tabs {\n    display: flex;\n    gap: 8px;\n    flex-wrap: wrap;\n  }\n\n  .log-tab {\n    padding: 6px 14px;\n    border-radius: 20px;\n    border: 1.5px solid #cfd8dc;\n    background: #f5f5f5;\n    color: #616161;\n    cursor: pointer;\n    font-size: 12px;\n    font-weight: 600;\n    transition: all 0.1s ease;\n  }\n\n  .log-tab:hover {\n    background: #e8f5e9;\n    border-color: #a5d6a7;\n    color: #2e7d32;\n  }\n\n  .log-tab.active {\n    background: #2e7d32;\n    border-color: #2e7d32;\n    color: #fff;\n    box-shadow: 0 2px 6px rgba(46, 125, 50, 0.3);\n  }\n\n  /* ── LOG BODY ── */\n  .log-body {\n    flex: 1;\n    overflow-y: auto;\n    padding: 16px;\n    display: flex;\n    flex-direction: column;\n    gap: 8px;\n  }\n\n  .log-body::-webkit-scrollbar {\n    width: 6px;\n  }\n\n  .log-body::-webkit-scrollbar-thumb {\n    background: #c8e6c9;\n    border-radius: 10px;\n  }\n\n  /* ── LOG ITEMS ── */\n  .log-item {\n    background: #fff;\n    border-radius: 10px;\n    padding: 12px;\n    display: flex;\n    align-items: flex-start;\n    gap: 10px;\n    box-shadow: 0 1px 4px rgba(0, 0, 0, 0.04);\n    border-left: 4px solid #cfd8dc;\n    transition: transform 0.1s;\n  }\n\n  .log-item.sensor {\n    border-left-color: #42a5f5;\n  }\n\n  .log-item.action {\n    border-left-color: #66bb6a;\n  }\n\n  .log-item.alarm {\n    border-left-color: #ef5350;\n    background: #fff8f8;\n  }\n\n  .log-ts {\n    font-size: 11px;\n    color: #757575;\n    white-space: nowrap;\n    min-width: 75px;\n    margin-top: 2px;\n    font-family: monospace;\n  }\n\n  .log-badge {\n    font-size: 10px;\n    font-weight: 700;\n    padding: 3px 8px;\n    border-radius: 12px;\n    white-space: nowrap;\n    letter-spacing: 0.3px;\n  }\n\n  .log-badge.sensor {\n    background: #1976d2;\n    color: #fff;\n  }\n\n  .log-badge.action {\n    background: #2e7d32;\n    color: #fff;\n  }\n\n  .log-badge.alarm {\n    background: #c62828;\n    color: #fff;\n  }\n\n  .log-text {\n    font-size: 13px;\n    color: #424242;\n    flex: 1;\n    line-height: 1.4;\n  }\n\n  .log-empty {\n    text-align: center;\n    color: #9e9e9e;\n    padding: 40px;\n    font-size: 13px;\n    font-style: italic;\n    background: #fff;\n    border-radius: 10px;\n    border: 1.5px dashed #cfd8dc;\n  }\n\n  /* ── SOUND BAR ── */\n  .sound-bar {\n    background: #fff3e0;\n    border-top: 2px solid #ffb74d;\n    padding: 10px 16px;\n    flex-shrink: 0;\n    display: flex;\n    align-items: center;\n    gap: 10px;\n    font-size: 13px;\n    color: #e65100;\n    font-weight: 700;\n    z-index: 3;\n    box-shadow: 0 -2px 10px rgba(0, 0, 0, 0.05);\n  }\n\n  .sound-icon {\n    font-size: 18px;\n    animation: pulse 1s infinite;\n  }\n\n  @keyframes pulse {\n\n    0%,\n    100% {\n      transform: scale(1)\n    }\n\n    50% {\n      transform: scale(1.2)\n    }\n  }\n\n  .sound-bar.hidden {\n    display: none;\n  }\n\n  .sound-btn {\n    margin-left: auto;\n    padding: 6px 14px;\n    border-radius: 6px;\n    border: none;\n    background: #e65100;\n    color: #fff;\n    cursor: pointer;\n    font-weight: 700;\n    transition: opacity 0.1s;\n  }\n\n  .sound-btn:hover {\n    opacity: 0.9;\n  }\n</style>\n\n<div class=\"log-app\">\n  <div class=\"log-hdr\">\n    <div class=\"log-title\">📋 Nhật Ký Hệ Thống</div>\n    <div class=\"log-tabs\">\n      <div class=\"log-tab active\" id=\"ltab-all\" onclick=\"LG.showTab('all')\">🗂️ Tất Cả</div>\n      <div class=\"log-tab\" id=\"ltab-sensor\" onclick=\"LG.showTab('sensor')\">📊 Cảm Biến</div>\n      <div class=\"log-tab\" id=\"ltab-action\" onclick=\"LG.showTab('action')\">⚙️ Hành Động</div>\n      <div class=\"log-tab\" id=\"ltab-alarm\" onclick=\"LG.showTab('alarm')\">🚨 Cảnh Báo</div>\n    </div>\n  </div>\n\n  <div class=\"log-body\" id=\"log-body\">\n    <div class=\"log-empty\">Đang tải dữ liệu nhật ký...</div>\n  </div>\n\n  <div class=\"sound-bar hidden\" id=\"sound-bar\">\n    <span class=\"sound-icon\">🔊</span><span id=\"sound-text\">Đang phát cảnh báo...</span>\n    <button class=\"sound-btn\" onclick=\"LG.stopSound()\">Tắt Báo Động</button>\n  </div>\n</div>\n\n<script>\n  (function(scope){\n'use strict';\nvar logs=[], curTab='all';\nvar lastVoicePlay=0;\n\nwindow.LG={};\n\nfunction speakAlert(text) {\n    if ('speechSynthesis' in window) {\n        // Chống lặp giọng nói liên tục (delay 15s)\n        if (Date.now() - lastVoicePlay < 15000) return;\n        lastVoicePlay = Date.now();\n\n        window.speechSynthesis.cancel(); \n        var msg = new SpeechSynthesisUtterance(text);\n        msg.lang = 'vi-VN';\n        msg.rate = 1.1;\n        window.speechSynthesis.speak(msg);\n    }\n}\n\nvar stexts={\n    fire: 'Cảnh báo khẩn cấp, có cháy!',\n    co2:  'Cảnh báo, nồng độ C O 2 đang ở mức nguy hiểm!',\n    water:'Cảnh báo, mực nước bể đang cạn!',\n    pir:  'Cảnh báo, phát hiện có người đột nhập!',\n    temp: 'Cảnh báo, nhiệt độ vượt ngưỡng an toàn!',\n    default: 'Có cảnh báo mới từ hệ thống!'\n};\n\nLG.playAlarm=function(type){\n    var sb=document.getElementById('sound-bar'), st=document.getElementById('sound-text');\n    if(sb) sb.className='sound-bar';\n    var txt = stexts[type] || stexts.default;\n    if(st) st.textContent = txt;\n    speakAlert(txt);\n};\n\nLG.stopSound=function(){\n    var sb=document.getElementById('sound-bar');\n    if(sb) sb.className='sound-bar hidden';\n    if ('speechSynthesis' in window) {\n        window.speechSynthesis.cancel();\n    }\n};\n\nLG.showTab=function(tab){\n    curTab=tab;\n    ['all','sensor','action','alarm'].forEach(function(t){\n        var el=document.getElementById('ltab-'+t);\n        if(el) el.className='log-tab'+(t===tab?' active':'');\n    });\n    renderLogs();\n};\n\nfunction renderLogs(){\n    var body=document.getElementById('log-body');\n    if(!body) return;\n    var filtered=curTab==='all'?logs:logs.filter(function(l){return l.type===curTab;});\n    \n    if(!filtered.length){\n        body.innerHTML='<div class=\"log-empty\">📭 Chưa có dữ liệu lịch sử cho mục này...</div>';\n        return;\n    }\n    \n    var badge={sensor:'📊 CẢM BIẾN', action:'⚙️ HÀNH ĐỘNG', alarm:'🚨 CẢNH BÁO'};\n    \n    body.innerHTML=filtered.map(function(l){\n        return '<div class=\"log-item ' + l.type + '\">' +\n               '<div class=\"log-ts\">' + l.ts + '</div>' +\n               '<div class=\"log-badge ' + l.type + '\">' + badge[l.type] + '</div>' +\n               '<div class=\"log-text\">' + l.text + '</div>' +\n               '</div>';\n    }).join('');\n}\n\nif(typeof scope !== 'undefined' && scope.$watch) {\n    scope.$watch('msg',function(m){\n        if(!m||!m.payload) return;\n        var d=m.payload;\n        if(typeof d==='string') try{ d=JSON.parse(d); }catch(e){ return; }\n        if(typeof d!=='object'||d===null) return;\n        \n        if(d._logs && Array.isArray(d._logs)){\n            logs=d._logs;\n            renderLogs();\n        }\n        if(d._alarm_sound) {\n            LG.playAlarm(d._alarm_sound);\n        }\n    });\n}\nrenderLogs();\n})(typeof scope !== 'undefined' ? scope : {});\n</script>",
+        "storeOutMessages": false,
+        "fwdInMessages": true,
+        "resendOnRefresh": true,
+        "templateScope": "local",
+        "className": "",
+        "x": 700,
+        "y": 260,
+        "wires": [
+            []
+        ]
+    },
+    {
+        "id": "4c7ab7b8cb5daf49",
+        "type": "ui_template",
+        "z": "a20d44981e110a47",
+        "group": "d09cb482a5edd222",
+        "name": "🌿 Mô Phỏng 2D v9.5",
+        "order": 1,
+        "width": "25",
+        "height": "25",
+        "format": "<style>\n  /* ── RESET & BASE ── */\n  *,\n  *::before,\n  *::after {\n    box-sizing: border-box;\n    margin: 0;\n    padding: 0;\n  }\n\n  html,\n  body,\n  .nr-dashboard,\n  .nr-dashboard-main,\n  .nr-dashboard-scroll,\n  md-content,\n  .md-default-theme,\n  .nr-page {\n    width: 100% !important;\n    height: 100% !important;\n    overflow: hidden !important;\n    max-width: none !important;\n    padding: 0 !important;\n    margin: 0 !important;\n  }\n\n  /* ── MAIN APP CONTAINER ── */\n  .sim-app {\n    position: fixed;\n    top: 64px;\n    left: 0;\n    right: 0;\n    bottom: 0;\n    height: calc(100vh - 64px);\n    z-index: 40;\n    font-family: 'Segoe UI', system-ui, sans-serif;\n    background: #f0f9f4;\n    display: flex;\n    flex-direction: column;\n    overflow: hidden;\n  }\n\n  /* Responsive cho thiết bị di động */\n  @media (max-width: 599px) {\n    .sim-app {\n      top: 56px;\n      height: calc(100vh - 56px);\n    }\n  }\n\n  /* ── HEADER ── */\n  .sim-hdr {\n    background: #fff;\n    box-shadow: 0 2px 8px rgba(0, 0, 0, 0.06);\n    padding: 12px 16px;\n    flex-shrink: 0;\n    display: flex;\n    align-items: center;\n    justify-content: space-between;\n    flex-wrap: wrap;\n    gap: 10px;\n    z-index: 2;\n  }\n\n  .sim-title {\n    font-size: 15px;\n    font-weight: 800;\n    color: #1b5e20;\n  }\n\n  .sim-btns {\n    display: flex;\n    gap: 8px;\n  }\n\n  .sim-btn {\n    padding: 8px 16px;\n    border-radius: 20px;\n    border: none;\n    cursor: pointer;\n    font-size: 12px;\n    font-weight: 700;\n    transition: transform 0.1s, box-shadow 0.1s;\n  }\n\n  .sim-btn:active {\n    transform: scale(0.95);\n  }\n\n  .sim-btn.apply {\n    background: #2e7d32;\n    color: #fff;\n    box-shadow: 0 3px 8px rgba(46, 125, 50, 0.25);\n  }\n\n  .sim-btn.apply:hover {\n    background: #1b5e20;\n  }\n\n  .sim-btn.reset {\n    background: #c62828;\n    color: #fff;\n    box-shadow: 0 3px 8px rgba(198, 40, 40, 0.25);\n  }\n\n  .sim-btn.reset:hover {\n    background: #b71c1c;\n  }\n\n  /* ── BODY ── */\n  .sim-body {\n    flex: 1;\n    overflow-y: auto;\n    display: flex;\n    flex-wrap: wrap;\n    gap: 14px;\n    padding: 16px;\n  }\n\n  .sim-body::-webkit-scrollbar {\n    width: 6px;\n  }\n\n  .sim-body::-webkit-scrollbar-thumb {\n    background: #c8e6c9;\n    border-radius: 10px;\n  }\n\n  .sim-left {\n    flex: 1;\n    min-width: 250px;\n    display: flex;\n    flex-direction: column;\n    gap: 12px;\n    max-width: 340px;\n  }\n\n  .sim-right {\n    flex: 2;\n    min-width: 280px;\n    display: flex;\n    flex-direction: column;\n  }\n\n  /* ── CARDS ── */\n  .info-card {\n    background: #fff;\n    border-radius: 12px;\n    padding: 14px;\n    box-shadow: 0 2px 6px rgba(0, 0, 0, 0.04);\n    border: 1.5px solid #e8f5e9;\n  }\n\n  .info-title {\n    font-size: 11px;\n    font-weight: 800;\n    color: #2e7d32;\n    text-transform: uppercase;\n    letter-spacing: 0.5px;\n    margin-bottom: 10px;\n    border-bottom: 2px solid #e8f5e9;\n    padding-bottom: 6px;\n  }\n\n  .info-row {\n    display: flex;\n    justify-content: space-between;\n    align-items: center;\n    padding: 4px 0;\n    font-size: 12px;\n    border-bottom: 1px dashed #f5f5f5;\n  }\n\n  .info-row:last-child {\n    border-bottom: none;\n  }\n\n  .info-key {\n    color: #616161;\n    font-weight: 500;\n  }\n\n  .info-val {\n    font-weight: 700;\n    color: #212121;\n  }\n\n  .info-val.good {\n    color: #2e7d32;\n  }\n\n  .info-val.bad {\n    color: #c62828;\n  }\n\n  .info-val.warn {\n    color: #e65100;\n  }\n\n  /* ── INPUTS ── */\n  .sim-inp-row {\n    display: flex;\n    align-items: center;\n    gap: 8px;\n    padding: 4px 0;\n  }\n\n  .sim-inp-lbl {\n    font-size: 12px;\n    color: #616161;\n    flex: 1;\n    font-weight: 500;\n  }\n\n  .sim-inp {\n    width: 80px;\n    padding: 6px 8px;\n    border: 1.5px solid #cfd8dc;\n    border-radius: 6px;\n    font-size: 13px;\n    color: #212121;\n    outline: none;\n    transition: border-color 0.1s;\n    font-weight: 600;\n  }\n\n  .sim-inp:focus {\n    border-color: #2e7d32;\n  }\n\n  /* ── HEALTH BAR ── */\n  .health-card {\n    background: #fff;\n    border-radius: 12px;\n    padding: 14px;\n    box-shadow: 0 2px 6px rgba(0, 0, 0, 0.04);\n    border: 1.5px solid #e8f5e9;\n  }\n\n  .health-bar-bg {\n    background: #e0e0e0;\n    border-radius: 6px;\n    height: 14px;\n    overflow: hidden;\n    margin: 8px 0;\n  }\n\n  .health-bar {\n    height: 100%;\n    border-radius: 6px;\n    transition: width 0.7s ease, background-color 0.5s ease;\n  }\n\n  .warn-tags {\n    display: flex;\n    flex-wrap: wrap;\n    gap: 6px;\n    margin-top: 8px;\n  }\n\n  .warn-tag {\n    padding: 4px 8px;\n    border-radius: 12px;\n    font-size: 11px;\n    font-weight: 700;\n    background: #ffebee;\n    color: #c62828;\n    border: 1px solid #ef9a9a;\n  }\n\n  /* ── CANVAS CỦA ĐÀO ANH VŨ ── */\n  .canvas-wrap {\n    background: #fff;\n    border-radius: 12px;\n    box-shadow: 0 2px 6px rgba(0, 0, 0, 0.04);\n    border: 1.5px solid #e8f5e9;\n    position: relative;\n    flex: 1;\n    min-height: 400px;\n    overflow: hidden;\n  }\n\n  .canvas-header {\n    position: absolute;\n    top: 12px;\n    left: 12px;\n    right: 12px;\n    z-index: 2;\n    display: flex;\n    align-items: center;\n    gap: 10px;\n  }\n\n  .canvas-inner {\n    position: absolute;\n    top: 45px;\n    left: 12px;\n    right: 12px;\n    bottom: 12px;\n  }\n\n  .canvas-inner canvas {\n    width: 100%;\n    height: 100%;\n    display: block;\n    border-radius: 8px;\n  }\n\n  .mode-tag {\n    display: inline-block;\n    padding: 4px 10px;\n    border-radius: 12px;\n    font-size: 11px;\n    font-weight: 700;\n    margin-bottom: 0;\n  }\n\n  .mode-tag.sim {\n    background: #e8f5e9;\n    color: #2e7d32;\n    border: 1px solid #a5d6a7;\n  }\n\n  .mode-tag.real {\n    background: #e3f2fd;\n    color: #1565c0;\n    border: 1px solid #90caf9;\n  }\n</style>\n\n<div class=\"sim-app\">\n  <div class=\"sim-hdr\">\n    <div class=\"sim-title\">🌿 Mô Phỏng 2D Nhà Kính</div>\n    <div class=\"sim-btns\">\n      <button class=\"sim-btn apply\" onclick=\"SIM.applyCustom()\">🌿 Mô Phỏng</button>\n      <button class=\"sim-btn reset\" onclick=\"SIM.resetToReal()\">🔄 Reset</button>\n    </div>\n  </div>\n\n  <div class=\"sim-body\">\n    <div class=\"sim-left\">\n      <div class=\"info-card\">\n        <div class=\"info-title\">📊 Trạng Thái Môi Trường & Thiết Bị</div>\n        <div id=\"env-display\">\n          <div style=\"color:#bdbdbd;font-size:12px;font-style:italic;\">Chờ dữ liệu...</div>\n        </div>\n      </div>\n\n      <div class=\"health-card\">\n        <div class=\"info-title\">🌱 Tình Trạng Cây Trồng</div>\n        <div id=\"health-display\"></div>\n      </div>\n\n      <div class=\"info-card\">\n        <div class=\"info-title\">🎛️ Nhập Thông Số Mô Phỏng</div>\n        <div class=\"sim-inp-row\"><span class=\"sim-inp-lbl\">🌡️ Nhiệt độ Trong (°C)</span><input type=\"number\" class=\"sim-inp\" id=\"si-temp\" value=\"0\" min=\"0\" max=\"60\">\n        </div>\n        <div class=\"sim-inp-row\"><span class=\"sim-inp-lbl\">💧 Độ ẩm Trong (%)</span><input type=\"number\" class=\"sim-inp\" id=\"si-humid\" value=\"0\" min=\"0\" max=\"100\">\n        </div>\n        <div class=\"sim-inp-row\"><span class=\"sim-inp-lbl\">🌡️ Nhiệt độ Ngoài (°C)</span><input type=\"number\" class=\"sim-inp\" id=\"si-temp-out\" value=\"0\" min=\"0\" max=\"60\">\n        </div>\n        <div class=\"sim-inp-row\"><span class=\"sim-inp-lbl\">💧 Độ ẩm Ngoài (%)</span><input type=\"number\" class=\"sim-inp\" id=\"si-humid-out\" value=\"0\" min=\"0\" max=\"100\">\n        </div>\n        <div class=\"sim-inp-row\"><span class=\"sim-inp-lbl\">☀️ Á.sáng Trong (lux)</span><input type=\"number\" class=\"sim-inp\" id=\"si-light\" value=\"0\" min=\"0\" max=\"20000\">\n        </div>\n        <div class=\"sim-inp-row\"><span class=\"sim-inp-lbl\">☀️ Á.sáng Ngoài (lux)</span><input type=\"number\" class=\"sim-inp\" id=\"si-light-out\" value=\"0\" min=\"0\" max=\"25000\">\n        </div>\n        <div class=\"sim-inp-row\"><span class=\"sim-inp-lbl\">🌱 Độ ẩm đất (%)</span><input type=\"number\" class=\"sim-inp\" id=\"si-soil\" value=\"0\" min=\"0\" max=\"100\">\n        </div>\n        <div class=\"sim-inp-row\"><span class=\"sim-inp-lbl\">🌊 Mực nước bể (%)</span><input type=\"number\" class=\"sim-inp\" id=\"si-water\" value=\"0\" min=\"0\" max=\"100\">\n        </div>\n        <div class=\"sim-inp-row\"><span class=\"sim-inp-lbl\">🧪 pH</span><input type=\"number\" class=\"sim-inp\" id=\"si-ph\" value=\"0\" min=\"0\" max=\"14\" step=\"0.1\">\n        </div>\n        <div class=\"sim-inp-row\"><span class=\"sim-inp-lbl\">💨 CO₂ (ppm)</span><input type=\"number\" class=\"sim-inp\" id=\"si-co2\" value=\"0\" min=\"0\" max=\"2000\">\n        </div>\n        <div class=\"sim-inp-row\"><span class=\"sim-inp-lbl\">🌬️ Tốc độ gió (m/s)</span><input type=\"number\" class=\"sim-inp\" id=\"si-wind\" value=\"0\" min=\"0\" max=\"20\">\n        </div>\n      </div>\n    </div>\n\n    <div class=\"sim-right\">\n      <div class=\"canvas-wrap\">\n        <div class=\"canvas-header\">\n          <span style=\"font-size:13px;font-weight:800;color:#1565c0;\">🏠 Không Gian Nhà Kính</span>\n          <span class=\"mode-tag real\" id=\"mode-tag\">📡 Thực Tế</span>\n        </div>\n        <div class=\"canvas-inner\" id=\"canvas-container\">\n          <canvas id=\"gh-canvas\"></canvas>\n        </div>\n      </div>\n    </div>\n  </div>\n</div>\n\n<script>\n  (function(scope){\n'use strict';\nvar SIM_IDS=['si-temp','si-humid','si-temp-out','si-humid-out','si-light','si-light-out','si-soil','si-water','si-ph','si-co2','si-wind'];\nvar emptyRelay={1:false,2:false,3:false,4:false,5:false,6:0,8:false,9:false,10:false};\n\nvar real={temp:0,humid:0,tempOut:0,humidOut:0,lightIn:0,lightOut:0,soil:0,water:0,ph:0,co2:0,wind:0,\n  flame:false,pir:false,rain:false,relay:JSON.parse(JSON.stringify(emptyRelay)),roofPct:0,netPct:0};\nvar sim={temp:0,humid:0,tempOut:0,humidOut:0,lightIn:0,lightOut:0,soil:0,water:0,ph:0,co2:0,wind:0,\n  flame:false,pir:false,rain:false,relay:JSON.parse(JSON.stringify(emptyRelay)),roofPct:0,netPct:0};\n\nvar useCustom=false;\nvar af=0;\nvar loopStarted=false;\nwindow.SIM={};\n\nSIM.resetToReal=function(){\n  useCustom=false;\n  SIM_IDS.forEach(function(id){var el=document.getElementById(id);if(el)el.value=0;});\n  var tag=document.getElementById('mode-tag');\n  if(tag){tag.textContent='📡 Thực Tế';tag.className='mode-tag real';}\n  updateSidebar();\n};\n\n// Đã cập nhật hàm này để xử lý an toàn các input bị để trống\nSIM.applyCustom=function(){\n  useCustom=true;\n  \n  // Hàm an toàn để parse số, nếu để trống (NaN) thì trả về 0\n  function getSafeValue(id) {\n      var val = parseFloat(document.getElementById(id).value);\n      return isNaN(val) ? 0 : val;\n  }\n\n  sim.temp = getSafeValue('si-temp');\n  sim.humid = getSafeValue('si-humid');\n  sim.tempOut = getSafeValue('si-temp-out');\n  sim.humidOut = getSafeValue('si-humid-out');\n  sim.lightIn = getSafeValue('si-light');\n  sim.lightOut = getSafeValue('si-light-out');\n  sim.soil = getSafeValue('si-soil');\n  sim.water = getSafeValue('si-water');\n  sim.ph = getSafeValue('si-ph');\n  sim.co2 = getSafeValue('si-co2');\n  sim.wind = getSafeValue('si-wind');\n  \n  sim.flame=false;sim.pir=false;sim.rain=false;\n  sim.relay=JSON.parse(JSON.stringify(emptyRelay));\n  sim.roofPct=0;sim.netPct=0;\n  var tag=document.getElementById('mode-tag');\n  if(tag){tag.textContent='🌿 Mô Phỏng';tag.className='mode-tag sim';}\n  updateSidebar();\n};\n\nfunction calcHealth(d){\n  var score=100,w=[];\n  // Chặn trường hợp mới mở trang, tất cả là 0 thì bỏ qua tính toán (hiện 100%)\n  if(d.temp===0 && d.humid===0 && d.soil===0 && d.lightIn===0 && d.co2===0) return {score:100,warnings:[]};\n\n  if(d.temp<15){score-=22;w.push('Lạnh quá');}else if(d.temp>35){score-=26;w.push('Nóng quá');}else if(d.temp>30){score-=10;w.push('Hơi nóng');}\n  \n  // Xóa bỏ điều kiện > 0 để nhận diện được mức 0%\n  if(d.humid<40){score-=15;w.push('Khô hanh');}else if(d.humid>85){score-=10;w.push('Ẩm ướt');}\n  if(d.soil<30){score-=22;w.push('Thiếu nước đất');}else if(d.soil>85){score-=10;w.push('Quá ẩm đất');}\n  if(d.lightIn<500){score-=20;w.push('Thiếu sáng');}else if(d.lightIn>16000){score-=10;w.push('Ánh sáng cực mạnh');}\n  if(d.co2>1500){score-=26;w.push('CO₂ nguy hiểm');}else if(d.co2<400){score-=5;w.push('CO₂ thấp');}\n  \n  if(d.ph<5.5 || d.ph>7.5){score-=16;w.push('pH lệch');}\n  if(d.flame){score-=55;w.push('🔥 PHÁT HIỆN LỬA!');}\n  \n  return{score:Math.max(0,Math.min(100,score)),warnings:w};\n}\n\nfunction updateSidebar(){\n  var d=useCustom?sim:real;\n  var h=calcHealth(d);\n  renderEnv(d);\n  renderHealth(h);\n}\n\nfunction vc(v,lo,hi){return(v>=lo&&v<=hi)?'good':'bad';}\n\nfunction renderEnv(d){\n  var el=document.getElementById('env-display');if(!el)return;\n  var rows=[\n    ['🌡️ T.Trong',d.temp.toFixed(1)+'°C',vc(d.temp,15,32)],\n    ['💧 Ẩm Trong',d.humid.toFixed(0)+'%',vc(d.humid,50,80)],\n    ['🌡️ T.Ngoài',d.tempOut.toFixed(1)+'°C','good'],\n    ['💧 Ẩm Ngoài',d.humidOut.toFixed(0)+'%','good'],\n    ['☀️ Sáng Trong',d.lightIn.toFixed(0)+' lux',vc(d.lightIn,500,13000)],\n    ['☀️ Sáng Ngoài',d.lightOut.toFixed(0)+' lux','good'],\n    ['🌱 Đất',d.soil.toFixed(0)+'%',vc(d.soil,40,75)],\n    ['🌊 Nước',d.water.toFixed(0)+'%',d.water>20?'good':'bad'],\n    ['🧪 pH',d.ph.toFixed(1),d.ph>0?vc(d.ph,5.5,7.5):'good'],\n    ['💨 CO₂',d.co2.toFixed(0)+' ppm',d.co2<1500?'good':'bad'],\n    ['🌬️ Gió',d.wind.toFixed(1)+' m/s','good'],\n    ['🔥 Lửa',d.flame?'CÓ!':'Không',d.flame?'bad':'good'],\n    ['🚶 Đột nhập',d.pir?'CÓ!':'Không',d.pir?'bad':'good'],\n    ['🌧️ Mưa',d.rain?'Có':'Không','good'],\n    ['🌀 Quạt R1',d.relay[1]?'BẬT':'Tắt',d.relay[1]?'good':''],\n    ['🔥 Sưởi R2',d.relay[2]?'BẬT':'Tắt',d.relay[2]?'warn':''],\n    ['💧 Bơm R3',d.relay[3]?'BẬT':'Tắt',d.relay[3]?'good':''],\n    ['🧪 Phân R4',d.relay[4]?'BẬT':'Tắt',d.relay[4]?'good':''],\n    ['🌫️ Sương R5',d.relay[5]?'BẬT':'Tắt',d.relay[5]?'good':''],\n    ['💡 LED PWM',(d.relay[6]||0)+'%',d.relay[6]>0?'good':''],\n    ['🛡️ BVTV R8',d.relay[8]?'BẬT':'Tắt',d.relay[8]?'warn':''],\n    ['💨 CO₂ R9',d.relay[9]?'BẬT':'Tắt',d.relay[9]?'good':''],\n    ['🔀 Van R10',d.relay[10]?'BẬT':'Tắt',d.relay[10]?'good':''],\n    ['🏠 Mái',d.roofPct+'% đóng',d.roofPct<50?'good':'warn'],\n    ['🕸️ Lưới',d.netPct+'% đóng',d.netPct<80?'good':'warn']\n  ];\n  el.innerHTML=rows.map(function(r){\n    return '<div class=\"info-row\"><span class=\"info-key\">'+r[0]+'</span><span class=\"info-val '+r[2]+'\">'+r[1]+'</span></div>';\n  }).join('');\n}\n\nfunction renderHealth(h){\n  var el=document.getElementById('health-display');if(!el)return;\n  var col=h.score>=70?'#4caf50':h.score>=40?'#ff9800':'#f44336';\n  var lbl2=h.score>=80?'🌟 Rất tốt':h.score>=60?'✅ Tốt':h.score>=40?'⚠️ Trung bình':'❌ Xấu';\n  el.innerHTML='<div style=\"display:flex;justify-content:space-between;font-size:13px;margin-bottom:5px;\">'\n    +'<span style=\"font-weight:800;color:'+col+';\">'+lbl2+'</span>'\n    +'<span style=\"color:#757575;font-weight:700;\">'+h.score+'%</span></div>'\n    +'<div class=\"health-bar-bg\"><div class=\"health-bar\" style=\"width:'+h.score+'%;background:'+col+';\"></div></div>'\n    +'<div class=\"warn-tags\">'\n    +(h.warnings.map(function(w){return '<span class=\"warn-tag\">'+w+'</span>';}).join('')\n      ||'<span style=\"font-size:12px;color:#4caf50;font-weight:600;\">✅ Cây trồng đang ở trạng thái lý tưởng</span>')\n    +'</div>';\n}\n\nfunction lbl(ctx,x,y,text,color,size){\n  var s = size || 13;\n  ctx.save();ctx.font='bold '+s+'px Segoe UI';\n  ctx.textAlign='center';ctx.textBaseline='middle';\n  var tw=ctx.measureText(text).width+14;\n  ctx.fillStyle='rgba(255,255,255,0.85)';\n  ctx.beginPath(); ctx.roundRect(x-tw/2, y-s*0.8, tw, s*1.6, 4); ctx.fill();\n  ctx.fillStyle=color||'#212121';ctx.fillText(text,x,y);\n  ctx.restore();\n}\n\n// Vòng lặp vẽ liên tục mượt mà 60 FPS\nfunction renderCanvasLoop(){\n  var canvas=document.getElementById('gh-canvas');\n  var container=document.getElementById('canvas-container');\n  \n  if (canvas && container) {\n    var W = container.clientWidth;\n    var H = container.clientHeight;\n    \n    if(canvas.width !== W) canvas.width = W;\n    if(canvas.height !== H) canvas.height = H;\n    \n    var ctx=canvas.getContext('2d');\n    ctx.clearRect(0,0,W,H);\n\n    var d=useCustom?sim:real;\n    var h=calcHealth(d);\n\n    // Sky\n    var sky=ctx.createLinearGradient(0,0,0,H*0.58);\n    if(d.flame){sky.addColorStop(0,'#ff5722');sky.addColorStop(1,'#ffcc02');}\n    else if(d.rain){sky.addColorStop(0,'#78909c');sky.addColorStop(1,'#b0bec5');}\n    else{sky.addColorStop(0,'#64b5f6');sky.addColorStop(1,'#e1f5fe');}\n    ctx.fillStyle=sky;ctx.fillRect(0,0,W,H*0.58);\n\n    // Ground\n    var grd=ctx.createLinearGradient(0,H*0.58,0,H);\n    var sc=d.soil>60?'#4e342e':d.soil>40?'#6d4c41':'#8d6e63';\n    grd.addColorStop(0,sc);grd.addColorStop(1,'#3e2723');\n    ctx.fillStyle=grd;ctx.fillRect(0,H*0.58,W,H*0.42);\n    lbl(ctx,W*0.12,H*0.63,'🌱 Đất: '+d.soil.toFixed(0)+'%','#4e342e',11);\n    lbl(ctx,W*0.12,H*0.68,'🧪 pH: '+d.ph.toFixed(1), (d.ph > 0 && (d.ph < 5.5 || d.ph > 7.5)) ? '#c62828' : '#6a1b9a', 11);\n\n    // Greenhouse bounds\n    var gx=W*0.07, gy=H*0.10, gw=W*0.86, gh=H*0.52;\n\n    // HIỆU ỨNG MƯA BÊN NGOÀI (Nằm dưới frame nhà kính, màu xanh biển đậm)\n    if(d.rain){\n      ctx.save();ctx.strokeStyle='#1976d2';ctx.lineWidth=2.5;\n      for(var ri=0;ri<50;ri++){\n        var rx=Math.random()*W,ry2=Math.random()*H*0.8;\n        // Bỏ qua nếu hạt mưa rơi vào bên trong nhà kính\n        if(rx > gx && rx < gx+gw && ry2 > gy && ry2 < gy+gh) continue;\n        ctx.beginPath();ctx.moveTo(rx,ry2);ctx.lineTo(rx-4,ry2+18);ctx.stroke();\n      }\n      ctx.restore();\n      lbl(ctx,W/2,H*0.06,'🌧️ Trời đang mưa','#0d47a1',14);\n    }\n\n    // Greenhouse frame\n    ctx.fillStyle='rgba(200,240,255,0.22)';ctx.fillRect(gx,gy,gw,gh);\n    ctx.strokeStyle='#546e7a';ctx.lineWidth=4;ctx.strokeRect(gx,gy,gw,gh);\n\n    // Roof\n    ctx.beginPath();ctx.moveTo(gx,gy);ctx.lineTo(gx+gw/2,gy-H*0.09);ctx.lineTo(gx+gw,gy);\n    ctx.strokeStyle='#455a64';ctx.lineWidth=5;ctx.stroke();\n    ctx.fillStyle=(d.roofPct<50)?'rgba(200,235,255,0.12)':'rgba(100,160,200,0.40)';\n    ctx.beginPath();ctx.moveTo(gx,gy);ctx.lineTo(gx+gw/2,gy-H*0.09);ctx.lineTo(gx+gw,gy);ctx.closePath();ctx.fill();\n    lbl(ctx,gx+gw/2,gy-H*0.055,'🏠 Mái: '+d.roofPct+'%','#1565c0',13);\n\n    // LƯỚI CHE NẮNG BÊN TRONG TRẦN\n    if(d.netPct>0){\n      var netWidth = gw * (d.netPct/100);\n      ctx.fillStyle = 'rgba(56, 142, 60, 0.4)'; // Lưới xanh\n      ctx.fillRect(gx, gy, netWidth, 10);\n      ctx.save(); ctx.globalAlpha=0.6; ctx.strokeStyle='#1b5e20'; ctx.lineWidth=1;\n      for(var ni=0; ni<netWidth; ni+=8){\n        ctx.beginPath();ctx.moveTo(gx+ni,gy);ctx.lineTo(gx+ni,gy+10);ctx.stroke();\n      }\n      ctx.restore();\n      lbl(ctx, gx + Math.max(netWidth/2, 50), gy+20, '🕸️ Lưới che: '+d.netPct+'%', '#1b5e20', 12);\n    } else {\n      // Thêm ký hiệu lưới che luôn hiển thị kể cả khi 0%\n      lbl(ctx, gx + 60, gy+30, '🕸️ Lưới che: 0%', '#757575', 12);\n    }\n\n    // ==========================================\n    // KHU VỰC HIỂN THỊ THÔNG SỐ (PHÂN BIỆT RÕ RÀNG)\n    // ==========================================\n    \n    // 1. THÔNG SỐ BÊN NGOÀI (Nằm ngoài nhà kính)\n    lbl(ctx, W*0.13, H*0.20, '🌡️ Ngoài: '+d.tempOut.toFixed(1)+'°C', '#c62828', 12);\n    lbl(ctx, W*0.13, H*0.22, '💧 Ngoài: '+d.humidOut.toFixed(0)+'%', '#1565c0', 12);\n    lbl(ctx, W*0.13, H*0.25, '☀️ Á.Sáng ngoài: '+d.lightOut.toFixed(0)+' lux', '#e65100', 12);\n\n    // 2. THÔNG SỐ BÊN TRONG (Nằm lọt lòng trong nhà kính)\n    lbl(ctx, gx+gw*0.5, gy+80, '🌡️ Trong: '+d.temp.toFixed(1)+'°C   |   💧 Trong: '+d.humid.toFixed(0)+'%', '#1b5e20', 14);\n    lbl(ctx, gx+gw*0.5, gy+100, '☀️ Á.Sáng trong: '+d.lightIn.toFixed(0)+' lux   |   💨 CO₂: '+d.co2.toFixed(0)+'ppm', '#1b5e20', 14);\n\n\n    // HIỆU ỨNG GIÓ NGOÀI TRỜI\n    if(d.wind>0){\n      ctx.save(); ctx.strokeStyle='rgba(255,255,255,0.6)'; ctx.lineWidth=2;\n      for(var wi=0; wi<4; wi++){\n         var wx = ((af*(d.wind*0.6) + wi*150) % W);\n         var wy = H*0.12 + wi*30;\n         // Không vẽ gió đè lên nhà kính\n         if(wx > gx-20 && wx < gx+gw && wy > gy) continue;\n         ctx.beginPath(); ctx.moveTo(wx, wy); \n         ctx.quadraticCurveTo(wx+20, wy-5, wx+40, wy); ctx.stroke();\n      }\n      ctx.restore();\n      lbl(ctx, W*0.13, H*0.29, '🌬️ Gió: '+d.wind.toFixed(1)+'m/s', '#0288d1', 12);\n    }\n\n    // Fan R1\n    if(d.relay[1]){\n      ctx.save();ctx.translate(gx+gw-50,gy+40);\n      for(var fi=0;fi<4;fi++){ctx.save();ctx.rotate(fi*Math.PI/2+af*0.06);ctx.beginPath();ctx.ellipse(0,-15,5,15,0,0,Math.PI*2);ctx.fillStyle='rgba(100,140,220,0.55)';ctx.fill();ctx.restore();}\n      ctx.restore();\n      lbl(ctx,gx+gw-50,gy+75,'🌀 Quạt','#1565c0',12);\n    }\n\n    // LÒ SƯỞI BÊN TRONG (R2)\n    if(d.relay[2]){\n      var hx = gx+15, hy = gy+gh-40;\n      ctx.fillStyle='rgba(255,100,50,0.8)';ctx.fillRect(hx,hy,55,25);\n      // Hơi nóng\n      ctx.strokeStyle='rgba(255,100,50,0.6)'; ctx.lineWidth=2.5;\n      for(var hi2=0; hi2<3; hi2++) {\n         ctx.beginPath();\n         var waveY = hy - ((af*0.5 + hi2*15) % 45);\n         var waveX = hx + 12 + hi2*15 + Math.sin(af*0.1 + hi2)*4;\n         ctx.moveTo(waveX, waveY);\n         ctx.lineTo(waveX, waveY+12);\n         ctx.stroke();\n      }\n      lbl(ctx,hx+27,hy-15,'🔥 Lò sưởi','#c62828',13);\n    }\n\n    // HIỆU ỨNG PHUN SƯƠNG BÊN TRONG (R5) - Màu trắng đục khác hẳn màu mưa\n    if(d.relay[5]){\n      ctx.save();\n      // Vẽ đường ống\n      ctx.fillStyle='#78909c'; ctx.fillRect(gx+20, gy+60, gw-40, 4);\n      // Hạt sương màu trắng\n      ctx.globalAlpha=0.85;\n      for(var mi=0;mi<40;mi++){\n        var mx=gx+20+Math.random()*(gw-40);\n        var my=gy+60+((af*(1+Math.random()) + Math.random()*100) % (gh*0.55));\n        ctx.fillStyle='#ffffff'; // Đổi sương thành màu trắng cho dễ nhìn\n        ctx.beginPath();ctx.arc(mx,my,1.5+Math.random()*2.5,0,Math.PI*2);ctx.fill();\n      }\n      ctx.restore();\n      lbl(ctx,gx+gw/2,gy+gh*0.45,'🌫️ Đang phun sương','#00838f',13);\n    }\n\n    // HỆ THỐNG BƠM, PHÂN, THUỐC, CO2, VAN - CĂN LỀ NGANG NHAU\n    var dx = gw/6;\n    var drawLiquid = function(x, y, color) {\n        ctx.fillStyle='#546e7a'; ctx.fillRect(x-4, y-25, 8, 20); // Vòi chảy\n        ctx.fillStyle=color;\n        for(var i=0; i<4; i++) {\n            var dropY = y - 5 + ((af*1.5 + i*10) % 25);\n            ctx.beginPath(); ctx.arc(x, dropY, 2.5, 0, Math.PI*2); ctx.fill();\n        }\n    };\n\n    if(d.relay[3]){\n      drawLiquid(gx+dx*1, gy+gh-15, '#29b6f6');\n      lbl(ctx,gx+dx*1,gy+gh-40,'💧 Bơm','#1565c0',12);\n    }\n    if(d.relay[4]){\n      drawLiquid(gx+dx*2, gy+gh-15, '#ab47bc');\n      lbl(ctx,gx+dx*2,gy+gh-40,'🧪 Phân','#6a1b9a',12);\n    }\n    if(d.relay[8]){\n      drawLiquid(gx+dx*3, gy+gh-15, '#ffa726');\n      lbl(ctx,gx+dx*3,gy+gh-40,'🛡️ Thuốc','#e65100',12);\n    }\n    if(d.relay[9]){\n      drawLiquid(gx+dx*4, gy+gh-15, '#66bb6a');\n      lbl(ctx,gx+dx*4,gy+gh-40,'💨 CO₂','#2e7d32',12);\n    }\n    if(d.relay[10]){\n      drawLiquid(gx+dx*5, gy+gh-15, '#1e88e5');\n      lbl(ctx,gx+dx*5,gy+gh-40,'🔀 Van','#1565c0',12);\n    }\n\n    // LED PWM\n    var ledPct=parseInt(d.relay[6])||0;\n    if(ledPct>0){\n      var alpha=ledPct/100*0.55;\n      var ledGrd=ctx.createRadialGradient(gx+gw/2,gy+8,2,gx+gw/2,gy+8,gw*0.45);\n      ledGrd.addColorStop(0,'rgba(255,250,180,'+alpha+')');\n      ledGrd.addColorStop(1,'rgba(255,250,180,0)');\n      ctx.fillStyle=ledGrd;ctx.fillRect(gx,gy,gw,gh);\n      ctx.fillStyle='rgba(255,214,0,'+(ledPct/100*0.9)+')';\n      ctx.fillRect(gx+15,gy+8,gw-30,10);\n      lbl(ctx,gx+gw/2,gy+20,'💡 LED '+ledPct+'%','#e65100',13); // Dời LED xuống chút xíu để tránh nhãn thông số\n    }\n\n    // Fire overlay\n    if(d.flame){\n      ctx.save();ctx.globalAlpha=0.38;ctx.fillStyle='#ff5722';ctx.fillRect(0,0,W,H);ctx.restore();\n      ctx.font='bold 42px Segoe UI';ctx.textAlign='center';ctx.fillStyle='#ff1744';\n      ctx.fillText('🔥 CHÁY! 🔥',W/2,H/2);\n    }\n\n    // PIR\n    if(d.pir)lbl(ctx,gx+gw-100,gy+35,'🚶 CÓ NGƯỜI!','#c62828',14);\n\n    // Mặt trời & Ánh sáng ngoài\n    if(!d.rain&&!d.flame){\n      ctx.save();\n      var sunA=Math.min(1,d.lightOut/15000);\n      ctx.globalAlpha=0.3+sunA*0.5;\n      ctx.fillStyle='#ffd54f';\n      ctx.beginPath();ctx.arc(W*0.88,H*0.12,24+sunA*15,0,Math.PI*2);ctx.fill();\n      ctx.restore();\n    }\n\n    // Water tank\n    var tankX=gx+gw-35,tankY=gy+gh*0.25,tankH=gh*0.4,tankW=24;\n    ctx.fillStyle='#e3f2fd';ctx.fillRect(tankX,tankY,tankW,tankH);\n    var fillH2=tankH*(d.water/100);\n    ctx.fillStyle=d.water<20?'#ef5350':d.water<50?'#ffa726':'#42a5f5';\n    ctx.fillRect(tankX,tankY+tankH-fillH2,tankW,fillH2);\n    ctx.strokeStyle='#90a4ae';ctx.lineWidth=2;ctx.strokeRect(tankX,tankY,tankW,tankH);\n    lbl(ctx,tankX+tankW/2,tankY-14,'💦 Bể: '+d.water.toFixed(0)+'%','#0277bd',11);\n\n    // Plants\n    var cnt=5,sp=gw/(cnt+1);\n    for(var pi=0;pi<cnt;pi++)drawPlant(ctx,gx+sp*(pi+1),H*0.58,h);\n  }\n  \n  af++;\n  requestAnimationFrame(renderCanvasLoop);\n}\n\nfunction drawPlant(ctx,x,y,h){\n  var stH=h.score>=60?80:h.score>=40?60:40;\n  var col=h.score>=70?'#4caf50':h.score>=40?'#ffa726':'#ef5350';\n  ctx.strokeStyle=col;ctx.lineWidth=3.5;\n  if(h.score<30){ctx.beginPath();ctx.moveTo(x,y);ctx.bezierCurveTo(x+20,y-stH*0.4,x+15,y-stH*0.8,x,y-stH);ctx.stroke();}\n  else{ctx.beginPath();ctx.moveTo(x,y);ctx.lineTo(x,y-stH);ctx.stroke();}\n  ctx.fillStyle=col;\n  for(var li=0;li<3;li++){\n    var lx2=x+(li%2===0?-1:1)*20,ly2=y-stH*(0.28+li*0.24);\n    ctx.beginPath();ctx.ellipse(lx2,ly2,18,8,li%2===0?-0.5:0.5,0,Math.PI*2);ctx.fill();\n  }\n  if(h.score>=70){\n    ctx.fillStyle='#ff8f00';ctx.beginPath();ctx.arc(x,y-stH,9,0,Math.PI*2);ctx.fill();\n    ctx.fillStyle='#fff3e0';ctx.beginPath();ctx.arc(x,y-stH,4,0,Math.PI*2);ctx.fill();\n  }\n  lbl(ctx,x,y-stH-20,h.score>=70?'🌸':h.score>=40?'🌿':'🥀',col,15);\n}\n\nif(typeof scope !== 'undefined' && scope.$watch) {\n  scope.$watch('msg',function(m){\n    if(!m||!m.payload)return;\n    var d=m.payload;\n    if(typeof d==='string')try{d=JSON.parse(d);}catch(e){return;}\n    if(typeof d!=='object'||d===null)return;\n    real.temp=parseFloat(d.temp_in||0);\n    real.humid=parseFloat(d.humid_in||0);\n    real.tempOut=parseFloat(d.temp_out||0);\n    real.humidOut=parseFloat(d.humid_out||0);\n    real.lightIn=parseFloat(d.light_in||0);\n    real.lightOut=parseFloat(d.light_out||0);\n    real.soil=parseFloat(d.soil||0);\n    real.water=parseFloat(d.water||0);\n    real.ph=parseFloat(d.ph||0);\n    real.co2=parseFloat(d.co2||0);\n    real.wind=parseFloat(d.wind||0);\n    real.flame=(d.flame==='1'||d.flame===1);\n    real.pir=(d.pir==='1'||d.pir===1);\n    real.rain=(d.rain==='1'||d.rain===1);\n    real.roofPct=parseInt(d.servo_roof_pct||0);\n    real.netPct=parseInt(d.servo_net_pct||0);\n    for(var n=1;n<=10;n++){\n      if(n===7)continue;\n      if(n===6)real.relay[6]=parseInt(d.led_brightness||0);\n      else real.relay[n]=(d['relay'+n]===1||d['relay'+n]==='1');\n    }\n    updateSidebar();\n  });\n}\n\n// Khởi chạy vòng lặp hoạt ảnh (Chỉ gọi 1 lần duy nhất)\nif(!loopStarted) {\n  loopStarted = true;\n  requestAnimationFrame(renderCanvasLoop);\n}\n\nupdateSidebar();\n})(typeof scope !== 'undefined' ? scope : {});\n</script>",
+        "storeOutMessages": false,
+        "fwdInMessages": true,
+        "resendOnRefresh": true,
+        "templateScope": "local",
+        "className": "",
+        "x": 700,
+        "y": 320,
+        "wires": [
+            []
+        ]
+    },
+    {
+        "id": "0ba6c9309434c549",
+        "type": "mqtt in",
+        "z": "a20d44981e110a47",
+        "name": "📥 nhakinh/sensors/all",
+        "topic": "nhakinh/sensors/all",
+        "qos": "1",
+        "datatype": "json",
+        "broker": "broker_hive_nhakinh",
+        "nl": false,
+        "rap": false,
+        "rh": 0,
+        "inputs": 0,
+        "x": 130,
+        "y": 280,
+        "wires": [
+            [
+                "5b23f4f303638b4f"
+            ]
+        ]
+    },
+    {
+        "id": "f5cc52449014b056",
+        "type": "mqtt in",
+        "z": "a20d44981e110a47",
+        "name": "📥 nhakinh/relay/status",
+        "topic": "nhakinh/relay/status",
+        "qos": "1",
+        "datatype": "json",
+        "broker": "broker_hive_nhakinh",
+        "nl": false,
+        "rap": false,
+        "rh": 0,
+        "inputs": 0,
+        "x": 130,
+        "y": 340,
+        "wires": [
+            [
+                "5b23f4f303638b4f"
+            ]
+        ]
+    },
+    {
+        "id": "b90b01aeb7b08b5f",
+        "type": "mqtt in",
+        "z": "a20d44981e110a47",
+        "name": "📥 nhakinh/system/status",
+        "topic": "nhakinh/system/status",
+        "qos": "0",
+        "datatype": "utf8",
+        "broker": "broker_hive_nhakinh",
+        "nl": false,
+        "rap": false,
+        "rh": 0,
+        "inputs": 0,
+        "x": 130,
+        "y": 400,
+        "wires": [
+            [
+                "5b23f4f303638b4f"
+            ]
+        ]
+    },
+    {
+        "id": "ec2f1f0f4d37d7cd",
+        "type": "mqtt in",
+        "z": "a20d44981e110a47",
+        "name": "📥 nhakinh/system/runtime",
+        "topic": "nhakinh/system/runtime",
+        "qos": "0",
+        "datatype": "json",
+        "broker": "broker_hive_nhakinh",
+        "nl": false,
+        "rap": false,
+        "rh": 0,
+        "inputs": 0,
+        "x": 130,
+        "y": 460,
+        "wires": [
+            [
+                "f192ee4598315e34"
+            ]
+        ]
+    },
+    {
+        "id": "e17fa3a3cd185925",
+        "type": "mqtt in",
+        "z": "a20d44981e110a47",
+        "name": "📥 nhakinh/safety/warning",
+        "topic": "nhakinh/safety/warning",
+        "qos": "1",
+        "datatype": "utf8",
+        "broker": "broker_hive_nhakinh",
+        "nl": false,
+        "rap": false,
+        "rh": 0,
+        "inputs": 0,
+        "x": 130,
+        "y": 520,
+        "wires": [
+            [
+                "f467c865ac781265"
+            ]
+        ]
+    },
+    {
+        "id": "8c98f1d7e2cc43da",
+        "type": "mqtt in",
+        "z": "a20d44981e110a47",
+        "name": "📥 nhakinh/dashboard/full (HiveMQ→UI)",
+        "topic": "nhakinh/dashboard/full",
+        "qos": "0",
+        "datatype": "json",
+        "broker": "broker_hive_nhakinh",
+        "nl": false,
+        "rap": false,
+        "rh": 0,
+        "inputs": 0,
+        "x": 160,
+        "y": 580,
+        "wires": [
+            [
+                "dcbb8272299f463a"
+            ]
+        ]
+    },
+    {
+        "id": "dcbb8272299f463a",
+        "type": "function",
+        "z": "a20d44981e110a47",
+        "name": "🔄 HiveMQ Dashboard → Node-RED UI",
+        "func": "// Nhận dữ liệu từ HiveMQ topic dashboard/full và đẩy vào UI\n// (cho phép HiveMQ gửi lên Node-RED UI)\nvar d = msg.payload;\nif(typeof d === 'string') try{d=JSON.parse(d);}catch(e){return null;}\nif(typeof d !== 'object' || d===null) return null;\n\n// Flatten sensors vào top-level để UI nhận được\nvar out = {};\nif(d.sensors) Object.assign(out, d.sensors);\nif(d.alerts)  Object.assign(out, d.alerts);\nif(d.relays){\n  Object.keys(d.relays).forEach(function(k){\n    // r1 → relay1\n    out['relay'+k.substring(1)] = d.relays[k];\n  });\n}\nif(d.servo){\n  out.servo_roof_pct = d.servo.roof_pct;\n  out.servo_net_pct  = d.servo.net_pct;\n}\nif(d.led_brightness !== undefined) out.led_brightness = d.led_brightness;\nif(d.mode !== undefined) out.mode = d.mode;\nif(d.ts)  out.ts = d.ts;\n\n// Merge vào context\nvar ctx = flow.get('nhakinh_data') || {};\nObject.assign(ctx, out);\nflow.set('nhakinh_data', ctx);\n\nmsg.payload = out;\nreturn msg;",
+        "outputs": 1,
+        "noerr": 0,
+        "initialize": "",
+        "finalize": "",
+        "libs": [],
+        "x": 440,
+        "y": 580,
+        "wires": [
+            [
+                "10d9d473b61d234e",
+                "17bf2feb5ac58d68",
+                "ca5673e06e1ca3c8",
+                "4c7ab7b8cb5daf49"
+            ]
+        ]
+    },
+    {
+        "id": "351abd254a127bb1",
+        "type": "inject",
+        "z": "a20d44981e110a47",
+        "name": "⏱️ Refresh 2s",
+        "props": [
+            {
+                "p": "payload"
+            }
+        ],
+        "repeat": "2",
+        "crontab": "",
+        "once": true,
+        "onceDelay": "1",
+        "topic": "",
+        "payload": "tick",
+        "payloadType": "str",
+        "x": 130,
+        "y": 160,
+        "wires": [
+            [
+                "33e346d8b2257f93"
+            ]
+        ]
+    },
+    {
+        "id": "33e346d8b2257f93",
+        "type": "function",
+        "z": "a20d44981e110a47",
+        "name": "📦 Lấy dữ liệu context",
+        "func": "var data = flow.get('nhakinh_data') || {};\nvar out  = JSON.parse(JSON.stringify(data));\nout._schedules = flow.get('nhakinh_schedules') || [];\nout._runtime   = flow.get('nhakinh_runtime')   || {};\nout._logs      = flow.get('nhakinh_logs')      || [];\nout._source    = 'tick';\nmsg.payload    = out;\nreturn msg;",
+        "outputs": 1,
+        "noerr": 0,
+        "initialize": "",
+        "finalize": "",
+        "libs": [],
+        "x": 350,
+        "y": 160,
+        "wires": [
+            [
+                "10d9d473b61d234e",
+                "17bf2feb5ac58d68",
+                "ca5673e06e1ca3c8",
+                "4c7ab7b8cb5daf49"
+            ]
+        ]
+    },
+    {
+        "id": "5b23f4f303638b4f",
+        "type": "function",
+        "z": "a20d44981e110a47",
+        "name": "💾 Merge & Save → UI + HiveMQ",
+        "func": "var ctx = flow.get('nhakinh_data') || {};\nvar d   = msg.payload;\nif(typeof d==='string'){try{d=JSON.parse(d);}catch(e){node.warn('JSON fail');return null;}}\nif(typeof d!=='object'||d===null) return null;\n\nvar FIELDS=['temp_in','humid_in','temp_out','humid_out',\n  'light_in','light_out','soil','water','ph','ec','co2','wind',\n  'rain','flame','pir','mode',\n  'err_dht_in','err_dht_out','err_ldr_in','err_ldr_out',\n  'err_soil','err_water','err_ph','err_wind','err_co2',\n  'frz_dht_in','frz_dht_out','frz_light_in','frz_light_out',\n  'frz_soil','frz_water','frz_ph','frz_wind','frz_co2',\n  'led_brightness','servo_roof','servo_net','servo_roof_pct','servo_net_pct',\n  'pending_cmd'];\nFIELDS.forEach(function(k){if(d[k]!==undefined) ctx[k]=d[k];});\nfor(var i=1;i<=10;i++){var k='relay'+i;if(d[k]!==undefined) ctx[k]=d[k];}\nflow.set('nhakinh_data',ctx);\n\n// ── LOG SYSTEM (In RAM) ──\nvar logs = flow.get('nhakinh_logs') || [];\nvar now  = new Date();\nvar ts   = now.toLocaleDateString('vi-VN')+' '+now.toLocaleTimeString('vi-VN',{hour12:false});\n\nfunction addLog(type, text){\n  logs.unshift({ts:ts, type:type, text:text, t:Date.now()});\n  if(logs.length>500) logs=logs.slice(0,500);\n}\n\n// Log cảm biến mỗi 10 lần nhận\nif(d.temp_in!==undefined){\n  var snapCnt = (flow.get('snap_cnt')||0)+1;\n  flow.set('snap_cnt',snapCnt);\n  if(snapCnt>=10){\n    flow.set('snap_cnt',0);\n    addLog('sensor',\n      '🌡️T.Trong:'+parseFloat(d.temp_in||0).toFixed(1)+'°C '\n      +'🌡️T.Ngoài:'+parseFloat(d.temp_out||0).toFixed(1)+'°C '\n      +'💧H.Trong:'+parseFloat(d.humid_in||0).toFixed(0)+'% '\n      +'💧H.Ngoài:'+parseFloat(d.humid_out||0).toFixed(0)+'% '\n      +'☀️S.Trong:'+parseFloat(d.light_in||0).toFixed(0)+'lux '\n      +'☀️S.Ngoài:'+parseFloat(d.light_out||0).toFixed(0)+'lux '\n      +'🌱Đất:'+parseFloat(d.soil||0).toFixed(0)+'% '\n      +'🌊Nước:'+parseFloat(d.water||0).toFixed(0)+'% '\n      +'🧪pH:'+parseFloat(d.ph||0).toFixed(1)+' '\n      +'💨CO₂:'+parseFloat(d.co2||0).toFixed(0)+'ppm '\n      +'🌬️Gió:'+parseFloat(d.wind||0).toFixed(1)+'m/s '\n      +'Mode:'+(d.mode||'?')\n    );\n  }\n}\n\n// Log cảnh báo (Tránh lặp lại nhờ lastAlarms flag)\nvar lastAlarms = flow.get('last_alarms') || {};\nvar alarmChecks=[\n  ['flame',(d.flame==='1'||d.flame===1),'🔥 PHÁT HIỆN LỬA / CHÁY! Hệ thống an toàn kích hoạt!'],\n  ['pir',(d.pir==='1'||d.pir===1),'🚶 PHÁT HIỆN XÂM NHẬP qua cảm biến PIR!'],\n  ['co2',parseFloat(d.co2||0)>1500,'💨 CO₂ NGUY HIỂM: '+parseFloat(d.co2||0).toFixed(0)+' ppm (>1500)'],\n  ['water',parseFloat(d.water||100)<20,'🌊 MỰC NƯỚC THẤP: '+parseFloat(d.water||100).toFixed(0)+'% – Nguy cơ hỏng bơm!'],\n  ['tempHigh',parseFloat(d.temp_in||0)>35,'🌡️ NHIỆT ĐỘ CAO: '+parseFloat(d.temp_in||0).toFixed(1)+'°C (>35°C)'],\n  ['rain',(d.rain==='1'||d.rain===1),'🌧️ PHÁT HIỆN MƯA – Mái che tự động đóng!']\n];\nalarmChecks.forEach(function(ac){\n  if(ac[1]&&!lastAlarms[ac[0]]){\n      addLog('alarm',ac[2]);\n      lastAlarms[ac[0]]=true;\n  }\n  else if(!ac[1]) lastAlarms[ac[0]]=false;\n});\nflow.set('last_alarms',lastAlarms);\n\n// Log thay đổi relay\nvar prevRelays = flow.get('prev_relays') || {};\nvar DN=['','Quạt','Sưởi','Bơm nước','Bơm phân','Phun sương','LED','','BVTV','Van CO₂','Van tưới'];\nvar DI=['','🌀','🔥','💧','🧪','🌫️','💡','','🛡️','💨','🔀'];\nfor(var ri=1;ri<=10;ri++){\n  if(ri===7) continue;\n  var cur=d['relay'+ri];\n  if(cur!==undefined&&String(cur)!==String(prevRelays['relay'+ri])){\n    var isOn=(cur===1||cur==='1');\n    addLog('action',DI[ri]+' R'+ri+' ('+DN[ri]+') → '+(isOn?'✅ BẬT':'⭕ TẮT'));\n    prevRelays['relay'+ri]=String(cur);\n  }\n}\nif(d.led_brightness!==undefined&&d.led_brightness!==prevRelays.led){\n  addLog('action','💡 R6 (LED PWM) → độ sáng: '+d.led_brightness+'% · Đèn vàng liên động');\n  prevRelays.led=d.led_brightness;\n}\nif(d.servo_roof_pct!==undefined&&d.servo_roof_pct!==prevRelays.roof){\n  addLog('action','🏠 Servo Mái → '+d.servo_roof_pct+'% đóng');\n  prevRelays.roof=d.servo_roof_pct;\n}\nif(d.servo_net_pct!==undefined&&d.servo_net_pct!==prevRelays.net){\n  addLog('action','🕸️ Servo Lưới → '+d.servo_net_pct+'% đóng');\n  prevRelays.net=d.servo_net_pct;\n}\nif(d.mode!==undefined&&d.mode!==prevRelays.mode){\n  addLog('action','🔄 Chế độ → '+d.mode);\n  prevRelays.mode=d.mode;\n}\nflow.set('prev_relays',prevRelays);\nflow.set('nhakinh_logs',logs);\n\n// ── Gửi lên HiveMQ dashboard/full ──\nvar hiveMsgData = {\n  ts: new Date().toISOString(),\n  sensors: {\n    temp_in:ctx.temp_in, humid_in:ctx.humid_in,\n    temp_out:ctx.temp_out, humid_out:ctx.humid_out,\n    light_in:ctx.light_in, light_out:ctx.light_out,\n    soil:ctx.soil, water:ctx.water,\n    ph:ctx.ph, co2:ctx.co2, wind:ctx.wind\n  },\n  alerts: {flame:ctx.flame, pir:ctx.pir, rain:ctx.rain},\n  relays: {},\n  servo: {roof_pct:ctx.servo_roof_pct, net_pct:ctx.servo_net_pct},\n  led_brightness: ctx.led_brightness,\n  mode: ctx.mode\n};\nfor(var ii=1;ii<=10;ii++) hiveMsgData.relays['r'+ii]=ctx['relay'+ii];\nvar hiveMsg = {topic:'nhakinh/dashboard/full', payload:JSON.stringify(hiveMsgData)};\n\n// ── Build UI output ──\nvar out=JSON.parse(JSON.stringify(ctx));\nout._schedules = flow.get('nhakinh_schedules')||[];\nout._runtime   = flow.get('nhakinh_runtime')  ||{};\nout._logs      = logs;\nout._source    = 'mqtt';\n\n// Bắt Sound Trigger từ các sự kiện mới phát hiện\nvar co2Val=parseFloat(d.co2||0);\nvar waterVal=parseFloat(d.water||100);\nvar tempVal=parseFloat(d.temp_in||0);\nif(d.flame==='1'||d.flame===1) out._alarm_sound='fire';\nelse if(co2Val>1500) out._alarm_sound='co2';\nelse if(waterVal<20) out._alarm_sound='water';\nelse if(d.pir==='1'||d.pir===1) out._alarm_sound='pir';\nelse if(tempVal>35) out._alarm_sound='temp';\n\nnode.status({fill:'green',shape:'dot',text:'T:'+parseFloat(ctx.temp_in||0).toFixed(1)+'°C Sáng:'+parseFloat(ctx.light_in||0).toFixed(0)+'lux'});\n\nmsg.payload=out;\n// Output 1: UI, Output 2: HiveMQ out\nreturn [msg, hiveMsg];",
+        "outputs": 2,
+        "noerr": 0,
+        "initialize": "",
+        "finalize": "",
+        "libs": [],
+        "x": 440,
+        "y": 360,
+        "wires": [
+            [
+                "10d9d473b61d234e",
+                "17bf2feb5ac58d68",
+                "ca5673e06e1ca3c8",
+                "4c7ab7b8cb5daf49",
+                "356b982c3f60098f",
+                "e84397c40a66ba81"
+            ],
+            [
+                "c9e0a5f435918bf0"
+            ]
+        ]
+    },
+    {
+        "id": "c9e0a5f435918bf0",
+        "type": "mqtt out",
+        "z": "a20d44981e110a47",
+        "name": "📤 nhakinh/dashboard/full → HiveMQ",
+        "topic": "",
+        "qos": "0",
+        "retain": "false",
+        "broker": "broker_hive_nhakinh",
+        "x": 740,
+        "y": 420,
+        "wires": []
+    },
+    {
+        "id": "f192ee4598315e34",
+        "type": "function",
+        "z": "a20d44981e110a47",
+        "name": "⏱️ Runtime → UI",
+        "func": "var d=msg.payload;\nif(typeof d==='string'){try{d=JSON.parse(d);}catch(e){return null;}}\nif(typeof d!=='object'||d===null) return null;\nflow.set('nhakinh_runtime',d);\nvar ctx=flow.get('nhakinh_data')||{};\nvar out=JSON.parse(JSON.stringify(ctx));\nout._schedules=flow.get('nhakinh_schedules')||[];\nout._runtime  =d;\nout._logs     =flow.get('nhakinh_logs')||[];\nout._source   ='runtime';\nmsg.payload=out;\nreturn msg;",
+        "outputs": 1,
+        "noerr": 0,
+        "initialize": "",
+        "finalize": "",
+        "libs": [],
+        "x": 380,
+        "y": 460,
+        "wires": [
+            [
+                "10d9d473b61d234e",
+                "17bf2feb5ac58d68",
+                "ca5673e06e1ca3c8",
+                "4c7ab7b8cb5daf49"
+            ]
+        ]
+    },
+    {
+        "id": "f467c865ac781265",
+        "type": "function",
+        "z": "a20d44981e110a47",
+        "name": "⚠️ Safety → UI",
+        "func": "var raw = msg.payload;\nvar warnObj = {};\n\n// Phân tích JSON từ ESP32 gửi lên\nif (typeof raw === 'string') {\n    try { warnObj = JSON.parse(raw); } \n    catch(e) { warnObj = { _safety_warn: raw }; } // Nếu chỉ là text thường\n} else if (typeof raw === 'object' && raw !== null) {\n    warnObj = raw;\n}\n\nvar ctx = flow.get('nhakinh_data') || {};\nvar out = JSON.parse(JSON.stringify(ctx));\nout._schedules   = flow.get('nhakinh_schedules') || [];\nout._runtime     = flow.get('nhakinh_runtime')  || {};\nout._logs        = flow.get('nhakinh_logs')     || [];\n\n// Truyền đúng biến cảnh báo ra Giao diện HTML\nif (warnObj._conflict_warn) {\n    out._conflict_warn = warnObj._conflict_warn;\n} else if (warnObj._safety_warn) {\n    out._safety_warn = warnObj._safety_warn;\n} else {\n    out._safety_warn = String(raw);\n}\n\nout._pending_cmd = 1;\nout._source      = 'safety';\nmsg.payload = out;\n\nreturn msg;",
+        "outputs": 1,
+        "timeout": "",
+        "noerr": 0,
+        "initialize": "",
+        "finalize": "",
+        "libs": [],
+        "x": 380,
+        "y": 520,
+        "wires": [
+            [
+                "10d9d473b61d234e"
+            ]
+        ]
+    },
+    {
+        "id": "67d78d3f4c0d5f1a",
+        "type": "function",
+        "z": "a20d44981e110a47",
+        "name": "📡 Định Tuyến Lệnh UI",
+        "func": "var t = msg.topic || ''; \nif(!t) return null;\n\nvar ctx = flow.get('nhakinh_data') || {};\nvar logs = flow.get('nhakinh_logs') || [];\nvar now = new Date();\nvar ts = now.toLocaleDateString('vi-VN') + ' ' + now.toLocaleTimeString('vi-VN', {hour12:false});\n\nfunction addActionLog(text) {\n  logs.unshift({ts:ts, type:'action', text:text, t:Date.now()});\n  if(logs.length > 500) logs = logs.slice(0,500);\n  flow.set('nhakinh_logs', logs);\n}\n\nvar DN = ['','Quạt','Sưởi','Bơm nước','Bơm phân','Phun sương','LED','','BVTV','Van CO₂','Van tưới'];\n\nif(t.startsWith('nhakinh/control/relay')) {\n  var n = parseInt(t.substring(21));\n  if(n >= 1 && n <= 10 && n !== 7){\n    ctx['relay'+n] = (msg.payload === '1' || msg.payload === 1) ? 1 : 0;\n    flow.set('nhakinh_data', ctx);\n    addActionLog('🖐️ [Thủ công] R'+n+' ('+DN[n]+') → '+(msg.payload==='1'||msg.payload===1?'BẬT':'TẮT'));\n    msg.payload = String(msg.payload);\n    return msg;\n  }\n}\n\nif(t === 'nhakinh/control/mode') {\n  ctx.mode = String(msg.payload) === '1' ? 'AUTO' : 'MANUAL';\n  flow.set('nhakinh_data', ctx);\n  addActionLog('🔄 [Thủ công] Chuyển chế độ → '+(String(msg.payload)==='1'?'TỰ ĐỘNG':'THỦ CÔNG'));\n  msg.payload = String(msg.payload);\n  return msg;\n}\n\nif(t === 'nhakinh/control/led/brightness') {\n  var ledPct = parseInt(msg.payload) || 0;\n  ctx.led_brightness = ledPct;\n  ctx.relay6 = ledPct > 0 ? 1 : 0;\n  flow.set('nhakinh_data', ctx);\n  addActionLog('💡 [Thủ công] LED PWM → '+ledPct+'%');\n  msg.payload = String(ledPct);\n  return msg;\n}\n\nif(t === 'nhakinh/control/servo/roof/pct' || t === 'nhakinh/control/servo/net/pct') {\n  var which = t.includes('roof') ? 'Mái' : 'Lưới';\n  var val = parseInt(msg.payload) || 0;\n  if(t.includes('roof')) ctx.servo_roof_pct = val;\n  else ctx.servo_net_pct = val;\n  flow.set('nhakinh_data', ctx); \n  addActionLog('🏠 [Thủ công] Servo '+which+' → '+val+'%');\n  msg.payload = String(val);\n  return msg;\n}\n\nif(t === 'nhakinh/safety/confirm') {\n  addActionLog('⚠️ Xác nhận an toàn chung: ' + (String(msg.payload)).toUpperCase());\n  msg.payload = String(msg.payload).trim().toLowerCase();\n  return msg;\n}\n\nif(t === 'nhakinh/safety/force_override') {\n  var act = String(msg.payload).trim().toLowerCase();\n  addActionLog('⚠️ Quyết định xung đột: ' + (act === 'yes' ? 'CHỌN ÉP CHẠY' : 'CHỌN HỦY LỆNH'));\n  msg.payload = act;\n  return msg;\n}\n\nif(t === 'nhakinh/ui/schedules') {\n  var sched = msg.payload;\n  if(typeof sched === 'string'){ try{ sched = JSON.parse(sched); }catch(e){} }\n  if(Array.isArray(sched)){\n    flow.set('nhakinh_schedules', sched);\n  }\n  return null;\n}\n\nreturn null;",
+        "outputs": 1,
+        "timeout": "",
+        "noerr": 0,
+        "initialize": "",
+        "finalize": "",
+        "libs": [],
+        "x": 960,
+        "y": 140,
+        "wires": [
+            [
+                "fd9877c706276bf8"
+            ]
+        ]
+    },
+    {
+        "id": "fd9877c706276bf8",
+        "type": "mqtt out",
+        "z": "a20d44981e110a47",
+        "name": "📤 Gửi lệnh → ESP32",
+        "topic": "",
+        "qos": "1",
+        "retain": "false",
+        "broker": "broker_hive_nhakinh",
+        "x": 1190,
+        "y": 140,
+        "wires": []
+    },
+    {
+        "id": "356b982c3f60098f",
+        "type": "function",
+        "z": "a20d44981e110a47",
+        "name": "📧 Kiểm tra & Gửi Email",
+        "func": "var d=msg.payload;\nif(typeof d!=='object'||d===null)return null;\nvar now=Date.now();\nvar alerts=[];\nvar lastSentMap=flow.get('email_last_sent')||{};\nvar COOLDOWN=300000;\nfunction check(key,condition,subject,body){\n  if(condition){\n    var last=lastSentMap[key]||0;\n    if(now-last>COOLDOWN){lastSentMap[key]=now;alerts.push({subject:subject,body:body});}\n  }\n}\nvar temp=parseFloat(d.temp_in||0);\nvar humid=parseFloat(d.humid_in||0);\nvar soil=parseFloat(d.soil||0);\nvar water=parseFloat(d.water||100);\nvar co2=parseFloat(d.co2||0);\nvar ph=parseFloat(d.ph||7);\nvar roofPct=parseInt(d.servo_roof_pct||0);\nvar ts=new Date().toLocaleString('vi-VN');\ncheck('fire',(d.flame==='1'||d.flame===1),'🔥 KHẨN CẤP: Cháy nhà kính!','🔥 PHÁT HIỆN CHÁY/LỬA!\\nThời gian: '+ts+'\\nNhiệt: '+temp.toFixed(1)+'°C\\n⚠️ Kiểm tra ngay!');\ncheck('co2high',co2>1500,'💨 CẢNH BÁO: CO₂ nguy hiểm!','CO₂: '+co2.toFixed(0)+' ppm\\nThời gian: '+ts);\ncheck('water_low',water<20,'🌊 CẢNH BÁO: Mực nước thấp!','Mực nước: '+water.toFixed(0)+'%\\nThời gian: '+ts);\ncheck('pir',(d.pir==='1'||d.pir===1),'🚶 CẢNH BÁO: Xâm nhập!','PIR kích hoạt\\nThời gian: '+ts);\ncheck('temp_high',temp>35,'🌡️ CẢNH BÁO: Nhiệt độ cao!','T: '+temp.toFixed(1)+'°C\\nThời gian: '+ts);\ncheck('ph_alert',ph<5.5||ph>7.8,'🧪 CẢNH BÁO: pH lệch!','pH: '+ph.toFixed(2)+'\\nThời gian: '+ts);\nvar lastSummary=flow.get('email_last_summary')||0;\nif(now-lastSummary>1800000){\n  flow.set('email_last_summary',now);\n  alerts.push({subject:'📊 Báo cáo Nhà Kính – '+ts,body:'T.Trong:'+temp.toFixed(1)+'°C H.Trong:'+humid.toFixed(0)+'%\\nĐất:'+soil.toFixed(0)+'% Nước:'+water.toFixed(0)+'%\\nCO₂:'+co2.toFixed(0)+'ppm pH:'+ph.toFixed(2)+'\\nMái:'+roofPct+'%'});\n}\nflow.set('email_last_sent',lastSentMap);\nif(!alerts.length) return null;\nvar msgs=alerts.map(function(a){return {payload:a.body,topic:a.subject};});\nreturn [msgs];",
+        "outputs": 1,
+        "noerr": 0,
+        "initialize": "",
+        "finalize": "",
+        "libs": [],
+        "x": 720,
+        "y": 500,
+        "wires": [
+            [
+                "e59fdd7eac23b7f4"
+            ]
+        ]
+    },
+    {
+        "id": "e59fdd7eac23b7f4",
+        "type": "e-mail",
+        "z": "a20d44981e110a47",
+        "server": "smtp.gmail.com",
+        "port": "465",
+        "authtype": "BASIC",
+        "saslformat": true,
+        "token": "oauth2Response.access_token",
+        "secure": true,
+        "tls": true,
+        "name": "daoanhvu3001@gmail.com",
+        "dname": "Gửi email cảnh báo",
+        "x": 1000,
+        "y": 500,
+        "wires": []
+    },
+    {
+        "id": "e84397c40a66ba81",
+        "type": "function",
+        "z": "a20d44981e110a47",
+        "name": "📱 Kiểm tra & Gửi Telegram",
+        "func": "var d=msg.payload;\nif(typeof d!=='object'||d===null)return null;\nvar now=Date.now();\nvar lastSentMap=flow.get('tele_last_sent')||{};\nvar COOLDOWN=300000;\nvar alerts=[];\nfunction check(key,condition,text){\n  if(condition){var last=lastSentMap[key]||0;if(now-last>COOLDOWN){lastSentMap[key]=now;alerts.push(text);}}\n}\nvar temp=parseFloat(d.temp_in||0),water=parseFloat(d.water||100);\nvar co2=parseFloat(d.co2||0),soil=parseFloat(d.soil||0),ph=parseFloat(d.ph||7);\nvar ts=new Date().toLocaleString('vi-VN');\ncheck('fire',(d.flame==='1'||d.flame===1),'🔥 *KHẨN CẤP – CHÁY NHÀ KÍNH!*\\nThời gian: '+ts+'\\nNhiệt: '+temp.toFixed(1)+'°C');\ncheck('co2high',co2>1500,'💨 *CO₂ NGUY HIỂM*\\nCO₂: '+co2.toFixed(0)+' ppm\\n'+ts);\ncheck('water_low',water<20,'🌊 *MỰC NƯỚC THẤP*\\n'+water.toFixed(0)+'%\\n'+ts);\ncheck('pir',(d.pir==='1'||d.pir===1),'🚶 *PHÁT HIỆN XÂM NHẬP*\\n'+ts);\ncheck('temp_high',temp>35,'🌡️ *NHIỆT ĐỘ CAO*\\nT: '+temp.toFixed(1)+'°C\\n'+ts);\nvar lastSummary=flow.get('tele_last_summary')||0;\nif(now-lastSummary>3600000){\n  flow.set('tele_last_summary',now);\n  alerts.push('📊 *Báo cáo nhà kính – '+ts+'*\\n🌡️T: '+temp.toFixed(1)+'°C\\n💧H: '+parseFloat(d.humid_in||0).toFixed(0)+'%\\n🌱Đất: '+soil.toFixed(0)+'%\\n🌊Nước: '+water.toFixed(0)+'%\\n💨CO₂: '+co2.toFixed(0)+' ppm\\n🧪pH: '+ph.toFixed(2));\n}\nflow.set('tele_last_sent',lastSentMap);\nif(!alerts.length) return null;\nvar msgs=alerts.map(function(txt){return {payload:{chatId:'7292284592',type:'message',content:txt,parseMode:'Markdown'}};});\nreturn [msgs];",
+        "outputs": 1,
+        "noerr": 0,
+        "initialize": "",
+        "finalize": "",
+        "libs": [],
+        "x": 720,
+        "y": 560,
+        "wires": [
+            [
+                "3e133aaf53ec32de"
+            ]
+        ]
+    },
+    {
+        "id": "3e133aaf53ec32de",
+        "type": "telegram sender",
+        "z": "a20d44981e110a47",
+        "name": "📱 Gửi Telegram",
+        "bot": "762640bb753e7d5c",
+        "haserroroutput": false,
+        "outputs": 1,
+        "x": 960,
+        "y": 560,
+        "wires": [
+            []
+        ]
+    },
+    {
+        "id": "8b7401501e70949a",
+        "type": "inject",
+        "z": "a20d44981e110a47",
+        "name": "⏰ Kiểm tra lịch (10s)",
+        "props": [
+            {
+                "p": "payload"
+            }
+        ],
+        "repeat": "10",
+        "crontab": "",
+        "once": false,
+        "onceDelay": "5",
+        "topic": "",
+        "payload": "check",
+        "payloadType": "str",
+        "x": 150,
+        "y": 640,
+        "wires": [
+            [
+                "ad25a79ff978f34c"
+            ]
+        ]
+    },
+    {
+        "id": "ad25a79ff978f34c",
+        "type": "function",
+        "z": "a20d44981e110a47",
+        "name": "📅 Kiểm tra & Kích lịch (HH:MM chuẩn)",
+        "func": "var schedules=flow.get('nhakinh_schedules')||[];\nvar ctx=flow.get('nhakinh_data')||{};\n\n// 🟢 BƯỚC QUAN TRỌNG: Lịch chỉ hoạt động khi ở chế độ THỦ CÔNG (Manual Mode)\nif (ctx.mode === 'AUTO' || ctx.mode === '1') {\n    return null;\n}\n\nvar now=new Date();\nvar dow=now.getDay();\nvar H=String(now.getHours()).padStart(2,'0');\nvar M=String(now.getMinutes()).padStart(2,'0');\nvar timeHM=H+':'+M;\nvar dateStr=now.toISOString().split('T')[0];\n\nvar msgs=[];\nvar logs=flow.get('nhakinh_logs')||[];\nvar ts=now.toLocaleDateString('vi-VN')+' '+now.toLocaleTimeString('vi-VN',{hour12:false});\nvar DN=['','Quạt','Sưởi','Bơm nước','Bơm phân','Phun sương','LED','','BVTV','CO2','Van'];\n\nfunction addLog(type,text){logs.unshift({ts:ts,type:type,text:text,t:Date.now()});if(logs.length>500)logs=logs.slice(0,500);}\n\nschedules.forEach(function(s){\n  if(!s||!s.enabled) return;\n  \n  var sTime = (s.time || '').substring(0,5); // Đảm bảo chỉ cắt lấy HH:MM\n  if(sTime !== timeHM) return;\n  \n  var run=false;\n  if(s.mode==='repeat') run=(s.days||[]).indexOf(dow)>=0;\n  else if(s.mode==='once') run=(s.date===dateStr);\n  if(!run) return;\n  \n  // Khóa chống lặp (Bảo đảm lệnh này chỉ chạy 1 lần trong đúng phút đó)\n  var runKey=dateStr+'_'+timeHM;\n  if(s.lastRunKey===runKey) return;\n  s.lastRunKey=runKey;\n\n  // 🟢 Kích hoạt: Gửi lệnh ra MQTT để ESP32 tự kiểm tra an toàn\n  if(s.device===6){\n    msgs.push({topic:'nhakinh/control/led/brightness',payload:String(s.ledBright||0),qos:1,retain:false});\n  } else {\n    msgs.push({topic:'nhakinh/control/relay'+s.device,payload:String(s.action||'0'),qos:1,retain:false});\n  }\n  \n  addLog('action','⏰ [Lịch hẹn giờ kích hoạt] R'+s.device+' ('+DN[s.device]+') → '+(s.device===6?(s.ledBright+'%'):(s.action==='1'||s.action===1?'BẬT':'TẮT')));\n});\n\nflow.set('nhakinh_schedules',schedules);\nflow.set('nhakinh_logs',logs);\n\nif(msgs.length === 0) return null;\n\n// 🟢 SỬA LỖI MẢNG: Bọc mảng msgs lại để đẩy ra 1 chân đầu ra duy nhất\nreturn [msgs];",
+        "outputs": 1,
+        "noerr": 0,
+        "initialize": "",
+        "finalize": "",
+        "libs": [],
+        "x": 520,
+        "y": 640,
+        "wires": [
+            [
+                "fd9877c706276bf8"
+            ]
+        ]
+    },
+    {
+        "id": "872692f2df4b489d",
+        "type": "global-config",
+        "env": [],
+        "modules": {
+            "node-red-dashboard": "3.6.6",
+            "node-red-contrib-telegrambot": "17.1.3",
+            "node-red-node-email": "5.2.1"
+        }
+    }
+]
